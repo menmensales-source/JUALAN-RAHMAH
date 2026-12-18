@@ -646,8 +646,9 @@
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-sm admin-only" id="btn-export-hq">📥 Export HQ Summary CSV</button>
-          <button type="button" class="btn-sm admin-only" id="btn-export-skus">📥 Export Top Items CSV</button>
+          <button type="button" class="btn-sm btn-primary admin-only" id="btn-export-hq-xlsx">📊 Export All Branches KPDN (.xlsx)</button>
+          <button type="button" class="btn-sm admin-only" id="btn-export-hq">📥 HQ CSV</button>
+          <button type="button" class="btn-sm admin-only" id="btn-export-skus">📥 Top Items CSV</button>
         </div>
       </div>
 
@@ -791,7 +792,8 @@
           <option value="ACTIVE">Active Only</option>
         </select>
         <div class="filter-spacer"></div>
-        <button type="button" class="btn-sm admin-only" id="btn-export-branch-csv">📥 Export Branch CSV</button>
+        <button type="button" class="btn-sm btn-primary admin-only" id="btn-export-branch-xlsx">📊 Export KPDN Claim (.xlsx)</button>
+        <button type="button" class="btn-sm admin-only" id="btn-export-branch-csv">📥 Branch CSV</button>
       </div>
 
       <div tabindex="0" role="region" aria-labelledby="detail-table-caption" class="table-wrapper" style="max-block-size: 52vh;">
@@ -829,7 +831,7 @@
 
     const ADMIN_PASSWORD = "SYSTEM";
     const DEFAULT_CAP_RM = 20000.0;
-    const BUILD_TIMESTAMP = "2026-12-18 10:29";
+    const BUILD_TIMESTAMP = "2026-12-18 11:46";
 
     const FIREBASE_CONFIG = {
   "apiKey": "AIzaSyC9JubsIsEJuZkLU2lRE5CD46SXebmWNDQ",
@@ -839,7 +841,7 @@
   "messagingSenderId": "1013093891682",
   "appId": "1:1013093891682:web:12be7732cdc7ea688b1b3b"
 };
-    const PRESET_CATALOG = {"MBS_WORLD":{"label":"Cawangan MBS World (Final Approved)","groupCount":122,"mergedGroupsCount":30,"totalBarcodes":222,"plannedQty":3310,"plannedSubsidy":21439.35,"bakedAt":"2026-12-18 09:17:14","cap":20000.0,"items":{"1":{"bil":1,"name":"8-262C FALMINGO WORK BOOK COVER","cat":"SAMPUL BUKU","np":4.9,"pp":3.5,"pd":0.49,"sub":0.91,"q":35,"bcs":1,"mt":"EXACT"},"2":{"bil":2,"name":"KINDAI-H300-PC A4 NOTE BOOK COVER","cat":"SAMPUL BUKU","np":11.9,"pp":8.4,"pd":1.19,"sub":2.31,"q":30,"bcs":1,"mt":"EXACT"},"3":{"bil":3,"name":"4026C FALMINGO ADHESIVE BK CVR 4.5MX26.5CM CLEAR","cat":"SAMPUL BUKU","np":7.9,"pp":5.6,"pd":0.79,"sub":1.51,"q":30,"bcs":1,"mt":"EXACT"},"4":{"bil":4,"name":"4026E FALMINGO ADHESIVE BK CVR 4.5MX26.5CM EMBOSS","cat":"SAMPUL BUKU","np":8.5,"pp":6.0,"pd":0.85,"sub":1.65,"q":30,"bcs":1,"mt":"EXACT"},"5":{"bil":5,"name":"5030C FLAMINGO ADHESIVE BK CVR 50CMX30CM CLEAR","cat":"SAMPUL BUKU","np":9.9,"pp":7.0,"pd":0.99,"sub":1.91,"q":30,"bcs":1,"mt":"EXACT"},"6":{"bil":6,"name":"5030E FLAMINGO ADHESIVE BK CVR 50CMX30CM EMBOSS","cat":"SAMPUL BUKU","np":11.5,"pp":8.1,"pd":1.15,"sub":2.25,"q":30,"bcs":1,"mt":"EXACT"},"7":{"bil":7,"name":"8-212C FALMINGO EXERCISE BOOK COVER","cat":"SAMPUL BUKU","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":35,"bcs":1,"mt":"EXACT"},"8":{"bil":8,"name":"8-258C FALMINGO EXERCISE BOOK COVER","cat":"SAMPUL BUKU","np":5.5,"pp":3.9,"pd":0.55,"sub":1.05,"q":35,"bcs":1,"mt":"EXACT"},"9":{"bil":9,"name":"KINDAI-H210-PC BOOK COVER","cat":"SAMPUL BUKU","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":30,"bcs":1,"mt":"EXACT"},"10":{"bil":10,"name":"KINDAI-H255PC ADORO TEXT BOOK COVER","cat":"SAMPUL BUKU","np":9.5,"pp":6.7,"pd":0.95,"sub":1.85,"q":35,"bcs":1,"mt":"EXACT"},"11":{"bil":11,"name":"KINDAI-H260-PC BOOK COVER","cat":"SAMPUL BUKU","np":9.5,"pp":6.7,"pd":0.95,"sub":1.85,"q":30,"bcs":1,"mt":"EXACT"},"12":{"bil":12,"name":"KDHP1350-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":4.9,"pp":3.5,"pd":0.49,"sub":0.91,"q":35,"bcs":1,"mt":"EXACT"},"13":{"bil":13,"name":"KDHP1350-E EMBOSS BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":5.5,"pp":3.9,"pd":0.55,"sub":1.05,"q":35,"bcs":1,"mt":"EXACT"},"14":{"bil":14,"name":"KDHP1850-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":6.9,"pp":4.9,"pd":0.69,"sub":1.31,"q":35,"bcs":1,"mt":"EXACT"},"15":{"bil":15,"name":"KDHP1850-E EMBOSS BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":7.5,"pp":5.3,"pd":0.75,"sub":1.45,"q":35,"bcs":1,"mt":"EXACT"},"16":{"bil":16,"name":"KDHP13100-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":8.8,"pp":6.2,"pd":0.88,"sub":1.72,"q":30,"bcs":1,"mt":"EXACT"},"17":{"bil":17,"name":"KINDAI-13100E EMBOSS BOOK WRAPPER(BROWN)","cat":"SAMPUL BUKU","np":4.66,"pp":3.3,"pd":0.47,"sub":0.89,"q":25,"bcs":1,"mt":"EXACT"},"18":{"bil":18,"name":"KAMUS DWIBAHASA OXFORD 6E","cat":"KAMUS","np":19.95,"pp":13.99,"pd":2.0,"sub":3.96,"q":30,"bcs":1,"mt":"EXACT"},"19":{"bil":19,"name":"10/23 KAMUS DWIBAHASA SASBADI","cat":"KAMUS","np":25.0,"pp":17.5,"pd":2.5,"sub":5.0,"q":25,"bcs":1,"mt":"EXACT"},"20":{"bil":20,"name":"KAMUS KELUARGA DWIBAHASA","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":20,"bcs":1,"mt":"EXACT"},"21":{"bil":21,"name":"11/17-KAMUS KSSR","cat":"KAMUS","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":30,"bcs":1,"mt":"EXACT"},"22":{"bil":22,"name":"12/24 KAMUS MINI BAHASA INGGERIS-MELAYU","cat":"KAMUS","np":14.0,"pp":9.8,"pd":1.4,"sub":2.8,"q":25,"bcs":1,"mt":"EXACT"},"23":{"bil":23,"name":"10/22 KAMUS PERIBAHASA","cat":"KAMUS","np":18.5,"pp":13.0,"pd":1.85,"sub":3.65,"q":30,"bcs":1,"mt":"EXACT"},"24":{"bil":24,"name":"10/23 KAMUS BAHASA MELAYU","cat":"KAMUS","np":24.9,"pp":17.5,"pd":2.49,"sub":4.91,"q":30,"bcs":1,"mt":"EXACT"},"25":{"bil":25,"name":"12/17-KAMUS USRAH","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":30,"bcs":1,"mt":"EXACT"},"26":{"bil":26,"name":"STABILO 1879J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":29.99,"pp":21.0,"pd":3.0,"sub":5.99,"q":25,"bcs":1,"mt":"EXACT"},"27":{"bil":27,"name":"STABILO 1875J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":22.99,"pp":16.1,"pd":2.3,"sub":4.59,"q":25,"bcs":1,"mt":"EXACT"},"28":{"bil":28,"name":"STABILO 1877J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":15.99,"pp":11.2,"pd":1.6,"sub":3.19,"q":25,"bcs":1,"mt":"EXACT"},"29":{"bil":29,"name":"SWANS COLOR PENCIL 48'S F/L","cat":"ALAT TULIS","np":29.99,"pp":21.0,"pd":3.0,"sub":5.99,"q":25,"bcs":1,"mt":"EXACT"},"30":{"bil":30,"name":"SWANS COLOR PENCIL 36+2'S (GOLD & SILVER) F/L","cat":"ALAT TULIS","np":23.99,"pp":16.8,"pd":2.4,"sub":4.79,"q":25,"bcs":1,"mt":"EXACT"},"31":{"bil":31,"name":"SWANS COLOR PENCIL 24+2'S (GOLD & SILVER) F/L","cat":"ALAT TULIS","np":15.99,"pp":11.2,"pd":1.6,"sub":3.19,"q":25,"bcs":1,"mt":"EXACT"},"32":{"bil":32,"name":"SWAN COLOR PENCIL 12+1'S GOLD F/L","cat":"ALAT TULIS","np":7.99,"pp":5.6,"pd":0.8,"sub":1.59,"q":30,"bcs":1,"mt":"EXACT"},"33":{"bil":33,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 48P","cat":"ALAT TULIS","np":68.99,"pp":48.3,"pd":6.9,"sub":13.79,"q":25,"bcs":1,"mt":"EXACT"},"34":{"bil":34,"name":"COLOUR PENCIL LUNA AQUA 36P","cat":"ALAT TULIS","np":49.99,"pp":35.0,"pd":5.0,"sub":9.99,"q":25,"bcs":1,"mt":"EXACT"},"35":{"bil":35,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 24P","cat":"ALAT TULIS","np":31.9,"pp":22.4,"pd":3.19,"sub":6.31,"q":25,"bcs":1,"mt":"EXACT"},"36":{"bil":36,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 12P","cat":"ALAT TULIS","np":16.9,"pp":11.9,"pd":1.69,"sub":3.31,"q":30,"bcs":1,"mt":"EXACT"},"37":{"bil":37,"name":"COLOUR PENCIL TRI COLOUR 48 115906","cat":"ALAT TULIS","np":32.99,"pp":23.1,"pd":3.3,"sub":6.59,"q":25,"bcs":1,"mt":"EXACT"},"38":{"bil":38,"name":"COLOUR PENCIL TRI COLOUR 36 115905","cat":"ALAT TULIS","np":25.9,"pp":18.2,"pd":2.59,"sub":5.11,"q":25,"bcs":1,"mt":"EXACT"},"39":{"bil":39,"name":"COLOUR PENCIL TRI COLOUR 24L 115904","cat":"ALAT TULIS","np":17.9,"pp":12.6,"pd":1.79,"sub":3.51,"q":25,"bcs":1,"mt":"EXACT"},"40":{"bil":40,"name":"COLOUR PENCIL TRI COLOUR 12L 115903","cat":"ALAT TULIS","np":8.9,"pp":6.3,"pd":0.89,"sub":1.71,"q":30,"bcs":1,"mt":"EXACT"},"41":{"bil":41,"name":"BUNCHO-POSTER COLOUR 15CC 12PCS","cat":"ALAT TULIS","np":21.9,"pp":15.4,"pd":2.19,"sub":4.31,"q":25,"bcs":1,"mt":"EXACT"},"42":{"bil":42,"name":"BUNCHO-POSTER COLOUR 15CC 18PCS","cat":"ALAT TULIS","np":31.9,"pp":22.4,"pd":3.19,"sub":6.31,"q":25,"bcs":1,"mt":"EXACT"},"43":{"bil":43,"name":"2/19- STABILO EXAM GRADE 2B PENCIL 288/12","cat":"ALAT TULIS","np":9.9,"pp":7.0,"pd":0.99,"sub":1.91,"q":45,"bcs":1,"mt":"EXACT"},"44":{"bil":44,"name":"2B GRAPHITE PENCIL 12S PEARL WHITE BARREL","cat":"ALAT TULIS","np":8.2,"pp":5.8,"pd":0.82,"sub":1.58,"q":45,"bcs":1,"mt":"EXACT"},"45":{"bil":45,"name":"GP TRI-GRIP 2B VALUE PACK 12 FOC 2PCS","cat":"ALAT TULIS","np":11.5,"pp":8.1,"pd":1.15,"sub":2.25,"q":30,"bcs":1,"mt":"EXACT"},"46":{"bil":46,"name":"PENCIL NORIS 2B 100% PEFC","cat":"ALAT TULIS","np":12.9,"pp":9.1,"pd":1.29,"sub":2.51,"q":30,"bcs":1,"mt":"EXACT"},"47":{"bil":47,"name":"STABILO SWANS ARTY COL. PENCIL 12'S","cat":"ALAT TULIS","np":12.9,"pp":9.1,"pd":1.29,"sub":2.51,"q":30,"bcs":1,"mt":"EXACT"},"48":{"bil":48,"name":"GP TRI-GRIP 2B MET GOLD BLACKWOOD 6X","cat":"ALAT TULIS","np":6.5,"pp":4.6,"pd":0.65,"sub":1.25,"q":45,"bcs":1,"mt":"EXACT"},"49":{"bil":49,"name":"GP TRI-GRIP 2B MET BLUE BLACKWOOD 6X","cat":"ALAT TULIS","np":6.5,"pp":4.6,"pd":0.65,"sub":1.25,"q":45,"bcs":1,"mt":"EXACT"},"50":{"bil":50,"name":"FABER 48 W/COLOUR PENCIL","cat":"ALAT TULIS","np":55.9,"pp":41.2,"pd":5.59,"sub":9.11,"q":25,"bcs":1,"mt":"EXACT"},"51":{"bil":51,"name":"FABER 36 W/COLOUR PENCIL","cat":"ALAT TULIS","np":48.9,"pp":35.3,"pd":4.89,"sub":8.71,"q":25,"bcs":1,"mt":"EXACT"},"52":{"bil":52,"name":"BYRONIC-FABER 24 W/COLOUR PENCIL","cat":"ALAT TULIS","np":29.9,"pp":21.0,"pd":2.99,"sub":5.91,"q":25,"bcs":1,"mt":"EXACT"},"53":{"bil":53,"name":"FABER 12 W/COLOUR PENCIL","cat":"ALAT TULIS","np":16.9,"pp":11.9,"pd":1.69,"sub":3.31,"q":30,"bcs":1,"mt":"EXACT"},"54":{"bil":54,"name":"C.PENCIL CLASSIC 12L IN SLIMFLEXI CASE 115890","cat":"ALAT TULIS","np":14.9,"pp":10.5,"pd":1.49,"sub":2.91,"q":30,"bcs":1,"mt":"EXACT"},"55":{"bil":55,"name":"ASTAR-A620 SHARPENER(AG5)","cat":"ALAT TULIS","np":33.9,"pp":23.8,"pd":3.39,"sub":6.71,"q":25,"bcs":1,"mt":"EXACT"},"56":{"bil":56,"name":"AZ-YAMAHA RECODER WHITE YRS-23","cat":"ALAT MUZIK SEKOLAH","np":19.99,"pp":14.0,"pd":2.0,"sub":3.99,"q":25,"bcs":1,"mt":"EXACT"},"57":{"bil":57,"name":"STABILO 288BL6S1 SWAN MICRO PENCIL","cat":"ALAT TULIS","np":7.0,"pp":4.9,"pd":0.7,"sub":1.4,"q":45,"bcs":1,"mt":"EXACT"},"58":{"bil":58,"name":"KAMUSDEWAN EDISI-4","cat":"KAMUS","np":29.9,"pp":21.0,"pd":2.99,"sub":5.91,"q":20,"bcs":1,"mt":"EXACT"},"59":{"bil":59,"name":"KAMUS DEWAN EDISI KE4","cat":"KAMUS","np":60.0,"pp":42.0,"pd":6.0,"sub":12.0,"q":20,"bcs":1,"mt":"EXACT"},"60":{"bil":60,"name":"5/2022 KAMUS BM-BA/BA-BM (2022)","cat":"KAMUS","np":38.0,"pp":26.6,"pd":3.8,"sub":7.6,"q":20,"bcs":1,"mt":"EXACT"},"61":{"bil":61,"name":"12/24 KAMUS BERGAMBAR GB KSSR BM-JAWI-BA-BI ED10","cat":"KAMUS","np":21.99,"pp":15.4,"pd":2.2,"sub":4.39,"q":20,"bcs":1,"mt":"EXACT"},"62":{"bil":62,"name":"12/21 KAMUS GENERASI BAHARU '22","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":20,"bcs":1,"mt":"EXACT"},"63":{"bil":63,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL-BL","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":30,"bcs":1,"mt":"EXACT"},"64":{"bil":64,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":30,"bcs":1,"mt":"EXACT"},"65":{"bil":65,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL-PK","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":30,"bcs":1,"mt":"EXACT"},"66":{"bil":66,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S19-S24)","cat":"PAKAIAN SEKOLAH","np":33.9,"pp":23.79,"pd":1.7,"sub":8.41,"q":40,"bcs":6,"mt":"MERGED_GROUP"},"67":{"bil":67,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S25-S27)","cat":"PAKAIAN SEKOLAH","np":35.9,"pp":25.19,"pd":1.79,"sub":8.91,"q":35,"bcs":3,"mt":"MERGED_GROUP"},"68":{"bil":68,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S28-S30)","cat":"PAKAIAN SEKOLAH","np":37.9,"pp":26.59,"pd":1.9,"sub":9.41,"q":35,"bcs":3,"mt":"MERGED_GROUP"},"69":{"bil":69,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S31-S33)","cat":"PAKAIAN SEKOLAH","np":40.9,"pp":28.69,"pd":2.04,"sub":10.16,"q":30,"bcs":3,"mt":"MERGED_GROUP"},"70":{"bil":70,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S34-S36)","cat":"PAKAIAN SEKOLAH","np":43.9,"pp":30.79,"pd":2.19,"sub":10.91,"q":20,"bcs":3,"mt":"MERGED_GROUP"},"71":{"bil":71,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S37-S39)","cat":"PAKAIAN SEKOLAH","np":46.9,"pp":32.89,"pd":2.35,"sub":11.66,"q":20,"bcs":3,"mt":"MERGED_GROUP"},"72":{"bil":72,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S40-S41)","cat":"PAKAIAN SEKOLAH","np":48.9,"pp":34.3,"pd":2.44,"sub":12.16,"q":20,"bcs":2,"mt":"MERGED_GROUP"},"73":{"bil":73,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S24","cat":"PAKAIAN SEKOLAH","np":26.9,"pp":18.89,"pd":1.34,"sub":6.66,"q":20,"bcs":1,"mt":"EXACT"},"74":{"bil":74,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S26","cat":"PAKAIAN SEKOLAH","np":27.9,"pp":19.6,"pd":1.4,"sub":6.91,"q":15,"bcs":1,"mt":"EXACT"},"75":{"bil":75,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S28","cat":"PAKAIAN SEKOLAH","np":28.9,"pp":20.29,"pd":1.45,"sub":7.16,"q":15,"bcs":1,"mt":"EXACT"},"76":{"bil":76,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S30","cat":"PAKAIAN SEKOLAH","np":29.9,"pp":20.99,"pd":1.5,"sub":7.41,"q":15,"bcs":1,"mt":"EXACT"},"77":{"bil":77,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S32","cat":"PAKAIAN SEKOLAH","np":30.9,"pp":21.69,"pd":1.54,"sub":7.66,"q":15,"bcs":1,"mt":"EXACT"},"78":{"bil":78,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S34","cat":"PAKAIAN SEKOLAH","np":31.9,"pp":22.39,"pd":1.59,"sub":7.91,"q":20,"bcs":1,"mt":"EXACT"},"79":{"bil":79,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S36","cat":"PAKAIAN SEKOLAH","np":32.9,"pp":23.09,"pd":1.65,"sub":8.16,"q":15,"bcs":1,"mt":"EXACT"},"80":{"bil":80,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S38","cat":"PAKAIAN SEKOLAH","np":33.9,"pp":23.79,"pd":1.7,"sub":8.41,"q":15,"bcs":1,"mt":"EXACT"},"81":{"bil":81,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S24","cat":"PAKAIAN SEKOLAH","np":25.9,"pp":18.19,"pd":1.29,"sub":6.41,"q":20,"bcs":1,"mt":"EXACT"},"82":{"bil":82,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S26","cat":"PAKAIAN SEKOLAH","np":26.9,"pp":18.89,"pd":1.34,"sub":6.66,"q":15,"bcs":1,"mt":"EXACT"},"83":{"bil":83,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S28","cat":"PAKAIAN SEKOLAH","np":27.9,"pp":19.6,"pd":1.4,"sub":6.91,"q":15,"bcs":1,"mt":"EXACT"},"84":{"bil":84,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S30","cat":"PAKAIAN SEKOLAH","np":28.9,"pp":20.29,"pd":1.45,"sub":7.16,"q":15,"bcs":1,"mt":"EXACT"},"85":{"bil":85,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S32","cat":"PAKAIAN SEKOLAH","np":29.9,"pp":20.99,"pd":1.5,"sub":7.41,"q":15,"bcs":1,"mt":"EXACT"},"86":{"bil":86,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S34","cat":"PAKAIAN SEKOLAH","np":30.9,"pp":21.69,"pd":1.54,"sub":7.66,"q":20,"bcs":1,"mt":"EXACT"},"87":{"bil":87,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506 (S12-S13)","cat":"PAKAIAN SEKOLAH","np":24.9,"pp":17.49,"pd":1.25,"sub":6.16,"q":25,"bcs":2,"mt":"MERGED_GROUP"},"88":{"bil":88,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S14","cat":"PAKAIAN SEKOLAH","np":25.9,"pp":18.19,"pd":1.29,"sub":6.41,"q":20,"bcs":1,"mt":"EXACT"},"89":{"bil":89,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S15","cat":"PAKAIAN SEKOLAH","np":26.9,"pp":18.89,"pd":1.34,"sub":6.66,"q":20,"bcs":1,"mt":"EXACT"},"90":{"bil":90,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S16","cat":"PAKAIAN SEKOLAH","np":27.9,"pp":19.6,"pd":1.4,"sub":6.91,"q":20,"bcs":1,"mt":"EXACT"},"91":{"bil":91,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S17","cat":"PAKAIAN SEKOLAH","np":28.9,"pp":20.29,"pd":1.45,"sub":7.16,"q":20,"bcs":1,"mt":"EXACT"},"92":{"bil":92,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S18","cat":"PAKAIAN SEKOLAH","np":29.9,"pp":20.99,"pd":1.5,"sub":7.41,"q":20,"bcs":1,"mt":"EXACT"},"93":{"bil":93,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S19","cat":"PAKAIAN SEKOLAH","np":30.9,"pp":21.69,"pd":1.54,"sub":7.66,"q":20,"bcs":1,"mt":"EXACT"},"94":{"bil":94,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S20","cat":"PAKAIAN SEKOLAH","np":31.9,"pp":22.39,"pd":1.59,"sub":7.91,"q":20,"bcs":1,"mt":"EXACT"},"95":{"bil":95,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S23-S29)","cat":"PAKAIAN SEKOLAH","np":45.9,"pp":32.19,"pd":2.29,"sub":11.41,"q":40,"bcs":7,"mt":"MERGED_GROUP"},"96":{"bil":96,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S30-S32)","cat":"PAKAIAN SEKOLAH","np":47.9,"pp":33.6,"pd":2.4,"sub":11.91,"q":25,"bcs":3,"mt":"MERGED_GROUP"},"97":{"bil":97,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S33-S36)","cat":"PAKAIAN SEKOLAH","np":49.9,"pp":35.49,"pd":2.5,"sub":11.91,"q":30,"bcs":4,"mt":"MERGED_GROUP"},"98":{"bil":98,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S37-S39)","cat":"PAKAIAN SEKOLAH","np":51.9,"pp":36.39,"pd":2.6,"sub":12.91,"q":20,"bcs":3,"mt":"MERGED_GROUP"},"99":{"bil":99,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S40-S42)","cat":"PAKAIAN SEKOLAH","np":56.9,"pp":39.89,"pd":2.85,"sub":14.16,"q":20,"bcs":3,"mt":"MERGED_GROUP"},"100":{"bil":100,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S44-S50)","cat":"PAKAIAN SEKOLAH","np":58.9,"pp":41.3,"pd":2.94,"sub":14.66,"q":20,"bcs":7,"mt":"MERGED_GROUP"},"101":{"bil":101,"name":"BAJU SEKOLAH SEC KAIN KURUNG U514 (2XL-3XL)","cat":"PAKAIAN SEKOLAH","np":41.9,"pp":29.4,"pd":2.1,"sub":10.41,"q":20,"bcs":2,"mt":"MERGED_GROUP"},"102":{"bil":102,"name":"BAJU SEKOLAH SEC KAIN KURUNG U514 (S-XL)","cat":"PAKAIAN SEKOLAH","np":39.9,"pp":27.99,"pd":2.0,"sub":9.91,"q":45,"bcs":4,"mt":"MERGED_GROUP"},"103":{"bil":103,"name":"BAJU SEKOLAH SEC WHITE BAJU KURUNG U511 (2XL-4XL)","cat":"PAKAIAN SEKOLAH","np":39.9,"pp":27.99,"pd":2.0,"sub":9.91,"q":25,"bcs":3,"mt":"MERGED_GROUP"},"104":{"bil":104,"name":"BAJU SEKOLAH SEC WHITE BAJU KURUNG U511 (S-XL)","cat":"PAKAIAN SEKOLAH","np":36.9,"pp":25.9,"pd":1.84,"sub":9.16,"q":35,"bcs":4,"mt":"MERGED_GROUP"},"105":{"bil":105,"name":"BAJU SEKOLAH SEC WHITE S.SLEEVE SHIRT U507 (2XL-3XL)","cat":"PAKAIAN SEKOLAH","np":41.9,"pp":29.4,"pd":2.1,"sub":10.41,"q":25,"bcs":2,"mt":"MERGED_GROUP"},"106":{"bil":106,"name":"BAJU SEKOLAH SEC WHITE S.SLEEVE SHIRT U507 (SS-XL)","cat":"PAKAIAN SEKOLAH","np":39.9,"pp":28.09,"pd":2.0,"sub":9.81,"q":50,"bcs":5,"mt":"MERGED_GROUP"},"107":{"bil":107,"name":"BAJU SEKOLAH WHITE TUDUNG U538-L","cat":"PAKAIAN SEKOLAH","np":19.9,"pp":13.99,"pd":0.99,"sub":4.91,"q":25,"bcs":1,"mt":"EXACT"},"108":{"bil":108,"name":"BAJU SEKOLAH WHITE TUDUNG U538-M","cat":"PAKAIAN SEKOLAH","np":18.9,"pp":13.29,"pd":0.94,"sub":4.66,"q":25,"bcs":1,"mt":"EXACT"},"109":{"bil":109,"name":"BAJU SEKOLAH WHITE TUDUNG U538-S","cat":"PAKAIAN SEKOLAH","np":17.9,"pp":12.59,"pd":0.9,"sub":4.41,"q":25,"bcs":1,"mt":"EXACT"},"110":{"bil":110,"name":"BAJU SEKOLAH WHITE TUDUNG U538-XL","cat":"PAKAIAN SEKOLAH","np":20.9,"pp":14.69,"pd":1.04,"sub":5.16,"q":25,"bcs":1,"mt":"EXACT"},"111":{"bil":111,"name":"ABARO SCHOOL SHOES 2399-S (SIZE 28-33)","cat":"KASUT SEKOLAH","np":39.99,"pp":28.0,"pd":2.0,"sub":9.99,"q":35,"bcs":6,"mt":"MERGED_GROUP"},"112":{"bil":112,"name":"ABARO SCHOOL SHOES 2399-M (SIZE 34-38)","cat":"KASUT SEKOLAH","np":40.99,"pp":28.7,"pd":2.05,"sub":10.24,"q":35,"bcs":9,"mt":"MERGED_GROUP"},"113":{"bil":113,"name":"ABARO SCHOOL SHOES 2626D-S (SIZE 27-30)","cat":"KASUT SEKOLAH","np":35.99,"pp":25.2,"pd":1.8,"sub":8.99,"q":35,"bcs":4,"mt":"MERGED_GROUP"},"114":{"bil":114,"name":"ABARO SCHOOL SHOES 2626D-M (SIZE 31,33-34)","cat":"KASUT SEKOLAH","np":36.99,"pp":25.9,"pd":1.85,"sub":9.24,"q":35,"bcs":3,"mt":"MERGED_GROUP"},"115":{"bil":115,"name":"ABARO SCHOOL SHOES 2622D-S (SIZE 26-28,30)","cat":"KASUT SEKOLAH","np":35.99,"pp":25.2,"pd":1.8,"sub":8.99,"q":35,"bcs":4,"mt":"MERGED_GROUP"},"116":{"bil":116,"name":"ABARO SCHOOL SHOES 7286MF (SIZE 33-43)","cat":"KASUT SEKOLAH","np":51.99,"pp":37.4,"pd":2.6,"sub":11.99,"q":30,"bcs":11,"mt":"MERGED_GROUP"},"117":{"bil":117,"name":"ABARO SCHOOL SHOES 7295MF (SIZE 33-38)","cat":"KASUT SEKOLAH","np":51.99,"pp":37.4,"pd":2.6,"sub":11.99,"q":30,"bcs":6,"mt":"MERGED_GROUP"},"118":{"bil":118,"name":"ABARO SCHOOL SHOES 2383N-S (SIZE 29-33)","cat":"KASUT SEKOLAH","np":39.99,"pp":28.0,"pd":2.0,"sub":9.99,"q":30,"bcs":5,"mt":"MERGED_GROUP"},"119":{"bil":119,"name":"ABARO SCHOOL SHOES W2331N-S (SIZE 30-33)","cat":"KASUT SEKOLAH","np":55.99,"pp":40.2,"pd":2.8,"sub":12.99,"q":30,"bcs":4,"mt":"MERGED_GROUP"},"120":{"bil":120,"name":"ABARO SCHOOL SHOES W2331N-M (SIZE 34-38)","cat":"KASUT SEKOLAH","np":57.99,"pp":42.1,"pd":2.9,"sub":12.99,"q":30,"bcs":5,"mt":"MERGED_GROUP"},"121":{"bil":121,"name":"AZ-SCHOOL BAG 1818-1","cat":"BEG SEKOLAH","np":69.9,"pp":49.0,"pd":3.5,"sub":17.41,"q":20,"bcs":1,"mt":"EXACT"},"122":{"bil":122,"name":"AZ-SCHOOL BAG 1901","cat":"BEG SEKOLAH","np":39.9,"pp":28.09,"pd":2.0,"sub":9.81,"q":20,"bcs":2,"mt":"EXACT"}}},"CAWANGAN_NORMAL":{"label":"Cawangan Normal (Final Approved)","groupCount":65,"mergedGroupsCount":0,"totalBarcodes":65,"plannedQty":5110,"plannedSubsidy":21311.6,"bakedAt":"2026-12-18 09:17:14","cap":20000.0,"items":{"1":{"bil":1,"name":"8-262C FALMINGO WORK BOOK COVER","cat":"SAMPUL BUKU","np":4.9,"pp":3.5,"pd":0.49,"sub":0.91,"q":100,"bcs":1,"mt":"EXACT"},"2":{"bil":2,"name":"KINDAI-H300-PC A4 NOTE BOOK COVER","cat":"SAMPUL BUKU","np":11.9,"pp":8.4,"pd":1.19,"sub":2.31,"q":100,"bcs":1,"mt":"EXACT"},"3":{"bil":3,"name":"4026C FALMINGO ADHESIVE BK CVR 4.5MX26.5CM CLEAR","cat":"SAMPUL BUKU","np":7.9,"pp":5.6,"pd":0.79,"sub":1.51,"q":80,"bcs":1,"mt":"EXACT"},"4":{"bil":4,"name":"4026E FALMINGO ADHESIVE BK CVR 4.5MX26.5CM EMBOSS","cat":"SAMPUL BUKU","np":8.5,"pp":6.0,"pd":0.85,"sub":1.65,"q":80,"bcs":1,"mt":"EXACT"},"5":{"bil":5,"name":"5030C FLAMINGO ADHESIVE BK CVR 50CMX30CM CLEAR","cat":"SAMPUL BUKU","np":9.9,"pp":7.0,"pd":0.99,"sub":1.91,"q":80,"bcs":1,"mt":"EXACT"},"6":{"bil":6,"name":"5030E FLAMINGO ADHESIVE BK CVR 50CMX30CM EMBOSS","cat":"SAMPUL BUKU","np":11.5,"pp":8.1,"pd":1.15,"sub":2.25,"q":80,"bcs":1,"mt":"EXACT"},"7":{"bil":7,"name":"8-212C FALMINGO EXERCISE BOOK COVER","cat":"SAMPUL BUKU","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":100,"bcs":1,"mt":"EXACT"},"8":{"bil":8,"name":"8-258C FALMINGO EXERCISE BOOK COVER","cat":"SAMPUL BUKU","np":5.5,"pp":3.9,"pd":0.55,"sub":1.05,"q":100,"bcs":1,"mt":"EXACT"},"9":{"bil":9,"name":"KINDAI-H210-PC BOOK COVER","cat":"SAMPUL BUKU","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":80,"bcs":1,"mt":"EXACT"},"10":{"bil":10,"name":"KINDAI-H255PC ADORO TEXT BOOK COVER","cat":"SAMPUL BUKU","np":9.5,"pp":6.7,"pd":0.95,"sub":1.85,"q":100,"bcs":1,"mt":"EXACT"},"11":{"bil":11,"name":"KINDAI-H260-PC BOOK COVER","cat":"SAMPUL BUKU","np":9.5,"pp":6.7,"pd":0.95,"sub":1.85,"q":80,"bcs":1,"mt":"EXACT"},"12":{"bil":12,"name":"KDHP1350-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":4.9,"pp":3.5,"pd":0.49,"sub":0.91,"q":100,"bcs":1,"mt":"EXACT"},"13":{"bil":13,"name":"KDHP1350-E EMBOSS BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":5.5,"pp":3.9,"pd":0.55,"sub":1.05,"q":100,"bcs":1,"mt":"EXACT"},"14":{"bil":14,"name":"KDHP1850-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":6.9,"pp":4.9,"pd":0.69,"sub":1.31,"q":100,"bcs":1,"mt":"EXACT"},"15":{"bil":15,"name":"KDHP1850-E EMBOSS BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":7.5,"pp":5.3,"pd":0.75,"sub":1.45,"q":100,"bcs":1,"mt":"EXACT"},"16":{"bil":16,"name":"KDHP13100-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":8.8,"pp":6.2,"pd":0.88,"sub":1.72,"q":80,"bcs":1,"mt":"EXACT"},"17":{"bil":17,"name":"KINDAI-13100E EMBOSS BOOK WRAPPER(BROWN)","cat":"SAMPUL BUKU","np":4.66,"pp":3.3,"pd":0.47,"sub":0.89,"q":70,"bcs":1,"mt":"EXACT"},"18":{"bil":18,"name":"KAMUS DWIBAHASA OXFORD 6E","cat":"KAMUS","np":19.95,"pp":14.0,"pd":2.0,"sub":3.95,"q":70,"bcs":1,"mt":"EXACT"},"19":{"bil":19,"name":"10/23 KAMUS DWIBAHASA SASBADI","cat":"KAMUS","np":25.0,"pp":17.5,"pd":2.5,"sub":5.0,"q":70,"bcs":1,"mt":"EXACT"},"20":{"bil":20,"name":"KAMUS KELUARGA DWIBAHASA","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":50,"bcs":1,"mt":"EXACT"},"21":{"bil":21,"name":"11/17-KAMUS KSSR","cat":"KAMUS","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":50,"bcs":1,"mt":"EXACT"},"22":{"bil":22,"name":"12/24 KAMUS MINI BAHASA INGGERIS-MELAYU","cat":"KAMUS","np":14.0,"pp":9.8,"pd":1.4,"sub":2.8,"q":50,"bcs":1,"mt":"EXACT"},"23":{"bil":23,"name":"10/22 KAMUS PERIBAHASA","cat":"KAMUS","np":18.5,"pp":13.0,"pd":1.85,"sub":3.65,"q":50,"bcs":1,"mt":"EXACT"},"24":{"bil":24,"name":"10/23 KAMUS BAHASA MELAYU","cat":"KAMUS","np":24.9,"pp":17.5,"pd":2.49,"sub":4.91,"q":50,"bcs":1,"mt":"EXACT"},"25":{"bil":25,"name":"12/17-KAMUS USRAH","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":50,"bcs":1,"mt":"EXACT"},"26":{"bil":26,"name":"STABILO 1879J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":29.99,"pp":21.1,"pd":3.0,"sub":5.89,"q":50,"bcs":1,"mt":"EXACT"},"27":{"bil":27,"name":"STABILO 1875J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":22.99,"pp":16.2,"pd":2.3,"sub":4.49,"q":70,"bcs":1,"mt":"EXACT"},"28":{"bil":28,"name":"STABILO 1877J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":15.99,"pp":11.3,"pd":1.6,"sub":3.09,"q":90,"bcs":1,"mt":"EXACT"},"29":{"bil":29,"name":"SWANS COLOR PENCIL 48'S F/L","cat":"ALAT TULIS","np":29.99,"pp":21.1,"pd":3.0,"sub":5.89,"q":50,"bcs":1,"mt":"EXACT"},"30":{"bil":30,"name":"SWANS COLOR PENCIL 36+2'S (GOLD & SILVER) F/L","cat":"ALAT TULIS","np":23.99,"pp":16.8,"pd":2.4,"sub":4.79,"q":60,"bcs":1,"mt":"EXACT"},"31":{"bil":31,"name":"SWANS COLOR PENCIL 24+2'S (GOLD & SILVER) F/L","cat":"ALAT TULIS","np":15.99,"pp":11.2,"pd":1.6,"sub":3.19,"q":90,"bcs":1,"mt":"EXACT"},"32":{"bil":32,"name":"SWAN COLOR PENCIL 12+1'S GOLD F/L","cat":"ALAT TULIS","np":7.99,"pp":5.6,"pd":0.8,"sub":1.59,"q":100,"bcs":1,"mt":"EXACT"},"33":{"bil":33,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 48P","cat":"ALAT TULIS","np":68.99,"pp":48.4,"pd":6.9,"sub":13.69,"q":40,"bcs":1,"mt":"EXACT"},"34":{"bil":34,"name":"COLOUR PENCIL LUNA AQUA 36P","cat":"ALAT TULIS","np":49.99,"pp":35.0,"pd":5.0,"sub":9.99,"q":40,"bcs":1,"mt":"EXACT"},"35":{"bil":35,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 24P","cat":"ALAT TULIS","np":31.9,"pp":22.4,"pd":3.19,"sub":6.31,"q":90,"bcs":1,"mt":"EXACT"},"36":{"bil":36,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 12P","cat":"ALAT TULIS","np":16.9,"pp":11.9,"pd":1.69,"sub":3.31,"q":100,"bcs":1,"mt":"EXACT"},"37":{"bil":37,"name":"COLOUR PENCIL TRI COLOUR 48 115906","cat":"ALAT TULIS","np":32.99,"pp":23.1,"pd":3.3,"sub":6.59,"q":50,"bcs":1,"mt":"EXACT"},"38":{"bil":38,"name":"COLOUR PENCIL TRI COLOUR 36 115905","cat":"ALAT TULIS","np":25.9,"pp":18.2,"pd":2.59,"sub":5.11,"q":60,"bcs":1,"mt":"EXACT"},"39":{"bil":39,"name":"COLOUR PENCIL TRI COLOUR 24L 115904","cat":"ALAT TULIS","np":17.9,"pp":12.6,"pd":1.79,"sub":3.51,"q":90,"bcs":1,"mt":"EXACT"},"40":{"bil":40,"name":"COLOUR PENCIL TRI COLOUR 12L 115903","cat":"ALAT TULIS","np":8.9,"pp":6.3,"pd":0.89,"sub":1.71,"q":100,"bcs":1,"mt":"EXACT"},"41":{"bil":41,"name":"BUNCHO-POSTER COLOUR 15CC 12PCS","cat":"ALAT TULIS","np":21.9,"pp":15.4,"pd":2.19,"sub":4.31,"q":50,"bcs":1,"mt":"EXACT"},"42":{"bil":42,"name":"BUNCHO-POSTER COLOUR 15CC 18PCS","cat":"ALAT TULIS","np":31.9,"pp":22.4,"pd":3.19,"sub":6.31,"q":50,"bcs":1,"mt":"EXACT"},"43":{"bil":43,"name":"2/19- STABILO EXAM GRADE 2B PENCIL 288/12","cat":"ALAT TULIS","np":9.9,"pp":7.0,"pd":0.99,"sub":1.91,"q":150,"bcs":1,"mt":"EXACT"},"44":{"bil":44,"name":"2B GRAPHITE PENCIL 12S PEARL WHITE BARREL","cat":"ALAT TULIS","np":8.2,"pp":5.8,"pd":0.82,"sub":1.58,"q":150,"bcs":1,"mt":"EXACT"},"45":{"bil":45,"name":"GP TRI-GRIP 2B VALUE PACK 12 FOC 2PCS","cat":"ALAT TULIS","np":11.5,"pp":8.1,"pd":1.15,"sub":2.25,"q":120,"bcs":1,"mt":"EXACT"},"46":{"bil":46,"name":"PENCIL NORIS 2B 100% PEFC","cat":"ALAT TULIS","np":12.9,"pp":9.1,"pd":1.29,"sub":2.51,"q":120,"bcs":1,"mt":"EXACT"},"47":{"bil":47,"name":"STABILO SWANS ARTY COL. PENCIL 12'S","cat":"ALAT TULIS","np":12.9,"pp":9.1,"pd":1.29,"sub":2.51,"q":100,"bcs":1,"mt":"EXACT"},"48":{"bil":48,"name":"GP TRI-GRIP 2B MET GOLD BLACKWOOD 6X","cat":"ALAT TULIS","np":6.5,"pp":4.6,"pd":0.65,"sub":1.25,"q":100,"bcs":1,"mt":"EXACT"},"49":{"bil":49,"name":"GP TRI-GRIP 2B MET BLUE BLACKWOOD 6X","cat":"ALAT TULIS","np":6.5,"pp":4.6,"pd":0.65,"sub":1.25,"q":100,"bcs":1,"mt":"EXACT"},"50":{"bil":50,"name":"FABER 48 W/COLOUR PENCIL","cat":"ALAT TULIS","np":55.9,"pp":39.2,"pd":5.59,"sub":11.11,"q":40,"bcs":1,"mt":"EXACT"},"51":{"bil":51,"name":"FABER 36 W/COLOUR PENCIL","cat":"ALAT TULIS","np":48.9,"pp":34.3,"pd":4.89,"sub":9.71,"q":40,"bcs":1,"mt":"EXACT"},"52":{"bil":52,"name":"BYRONIC-FABER 24 W/COLOUR PENCIL","cat":"ALAT TULIS","np":29.9,"pp":21.0,"pd":2.99,"sub":5.91,"q":90,"bcs":1,"mt":"EXACT"},"53":{"bil":53,"name":"FABER 12 W/COLOUR PENCIL","cat":"ALAT TULIS","np":16.9,"pp":11.9,"pd":1.69,"sub":3.31,"q":100,"bcs":1,"mt":"EXACT"},"54":{"bil":54,"name":"C.PENCIL CLASSIC 12L IN SLIMFLEXI CASE 115890","cat":"ALAT TULIS","np":14.9,"pp":10.5,"pd":1.49,"sub":2.91,"q":100,"bcs":1,"mt":"EXACT"},"55":{"bil":55,"name":"ASTAR-A620 SHARPENER(AG5)","cat":"ALAT TULIS","np":33.9,"pp":23.8,"pd":3.39,"sub":6.71,"q":40,"bcs":1,"mt":"EXACT"},"56":{"bil":56,"name":"AZ-YAMAHA RECODER WHITE YRS-23","cat":"ALAT MUZIK SEKOLAH","np":19.99,"pp":14.0,"pd":2.0,"sub":3.99,"q":70,"bcs":1,"mt":"EXACT"},"57":{"bil":57,"name":"STABILO 288BL6S1 SWAN MICRO PENCIL","cat":"ALAT TULIS","np":7.0,"pp":4.9,"pd":0.7,"sub":1.4,"q":150,"bcs":1,"mt":"EXACT"},"58":{"bil":58,"name":"KAMUSDEWAN EDISI-4","cat":"KAMUS","np":29.9,"pp":21.0,"pd":2.99,"sub":5.91,"q":40,"bcs":1,"mt":"EXACT"},"59":{"bil":59,"name":"KAMUS DEWAN EDISI KE4","cat":"KAMUS","np":60.0,"pp":42.0,"pd":6.0,"sub":12.0,"q":40,"bcs":1,"mt":"EXACT"},"60":{"bil":60,"name":"5/2022 KAMUS BM-BA/BA-BM (2022)","cat":"KAMUS","np":38.0,"pp":26.6,"pd":3.8,"sub":7.6,"q":40,"bcs":1,"mt":"EXACT"},"61":{"bil":61,"name":"12/24 KAMUS BERGAMBAR GB KSSR BM-JAWI-BA-BI ED10","cat":"KAMUS","np":21.99,"pp":15.4,"pd":2.2,"sub":4.39,"q":50,"bcs":1,"mt":"EXACT"},"62":{"bil":62,"name":"12/21 KAMUS GENERASI BAHARU '22","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":50,"bcs":1,"mt":"EXACT"},"63":{"bil":63,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL-BL","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":90,"bcs":1,"mt":"EXACT"},"64":{"bil":64,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":90,"bcs":1,"mt":"EXACT"},"65":{"bil":65,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL-PK","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":90,"bcs":1,"mt":"EXACT"}}}};
+    const PRESET_CATALOG = {"MBS_WORLD":{"label":"Cawangan MBS World (Final Approved)","groupCount":122,"mergedGroupsCount":30,"totalBarcodes":222,"plannedQty":3310,"plannedSubsidy":21439.35,"bakedAt":"2026-12-18 11:38:24","cap":20000.0,"items":{"1":{"bil":1,"name":"8-262C FALMINGO WORK BOOK COVER","cat":"SAMPUL BUKU","np":4.9,"pp":3.5,"pd":0.49,"sub":0.91,"q":35,"bcs":1,"mt":"EXACT"},"2":{"bil":2,"name":"KINDAI-H300-PC A4 NOTE BOOK COVER","cat":"SAMPUL BUKU","np":11.9,"pp":8.4,"pd":1.19,"sub":2.31,"q":30,"bcs":1,"mt":"EXACT"},"3":{"bil":3,"name":"4026C FALMINGO ADHESIVE BK CVR 4.5MX26.5CM CLEAR","cat":"SAMPUL BUKU","np":7.9,"pp":5.6,"pd":0.79,"sub":1.51,"q":30,"bcs":1,"mt":"EXACT"},"4":{"bil":4,"name":"4026E FALMINGO ADHESIVE BK CVR 4.5MX26.5CM EMBOSS","cat":"SAMPUL BUKU","np":8.5,"pp":6.0,"pd":0.85,"sub":1.65,"q":30,"bcs":1,"mt":"EXACT"},"5":{"bil":5,"name":"5030C FLAMINGO ADHESIVE BK CVR 50CMX30CM CLEAR","cat":"SAMPUL BUKU","np":9.9,"pp":7.0,"pd":0.99,"sub":1.91,"q":30,"bcs":1,"mt":"EXACT"},"6":{"bil":6,"name":"5030E FLAMINGO ADHESIVE BK CVR 50CMX30CM EMBOSS","cat":"SAMPUL BUKU","np":11.5,"pp":8.1,"pd":1.15,"sub":2.25,"q":30,"bcs":1,"mt":"EXACT"},"7":{"bil":7,"name":"8-212C FALMINGO EXERCISE BOOK COVER","cat":"SAMPUL BUKU","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":35,"bcs":1,"mt":"EXACT"},"8":{"bil":8,"name":"8-258C FALMINGO EXERCISE BOOK COVER","cat":"SAMPUL BUKU","np":5.5,"pp":3.9,"pd":0.55,"sub":1.05,"q":35,"bcs":1,"mt":"EXACT"},"9":{"bil":9,"name":"KINDAI-H210-PC BOOK COVER","cat":"SAMPUL BUKU","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":30,"bcs":1,"mt":"EXACT"},"10":{"bil":10,"name":"KINDAI-H255PC ADORO TEXT BOOK COVER","cat":"SAMPUL BUKU","np":9.5,"pp":6.7,"pd":0.95,"sub":1.85,"q":35,"bcs":1,"mt":"EXACT"},"11":{"bil":11,"name":"KINDAI-H260-PC BOOK COVER","cat":"SAMPUL BUKU","np":9.5,"pp":6.7,"pd":0.95,"sub":1.85,"q":30,"bcs":1,"mt":"EXACT"},"12":{"bil":12,"name":"KDHP1350-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":4.9,"pp":3.5,"pd":0.49,"sub":0.91,"q":35,"bcs":1,"mt":"EXACT"},"13":{"bil":13,"name":"KDHP1350-E EMBOSS BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":5.5,"pp":3.9,"pd":0.55,"sub":1.05,"q":35,"bcs":1,"mt":"EXACT"},"14":{"bil":14,"name":"KDHP1850-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":6.9,"pp":4.9,"pd":0.69,"sub":1.31,"q":35,"bcs":1,"mt":"EXACT"},"15":{"bil":15,"name":"KDHP1850-E EMBOSS BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":7.5,"pp":5.3,"pd":0.75,"sub":1.45,"q":35,"bcs":1,"mt":"EXACT"},"16":{"bil":16,"name":"KDHP13100-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":8.8,"pp":6.2,"pd":0.88,"sub":1.72,"q":30,"bcs":1,"mt":"EXACT"},"17":{"bil":17,"name":"KINDAI-13100E EMBOSS BOOK WRAPPER(BROWN)","cat":"SAMPUL BUKU","np":4.66,"pp":3.3,"pd":0.466,"sub":0.89,"q":25,"bcs":1,"mt":"EXACT"},"18":{"bil":18,"name":"KAMUS DWIBAHASA OXFORD 6E","cat":"KAMUS","np":19.95,"pp":14.0,"pd":1.995,"sub":3.96,"q":30,"bcs":1,"mt":"EXACT"},"19":{"bil":19,"name":"10/23 KAMUS DWIBAHASA SASBADI","cat":"KAMUS","np":25.0,"pp":17.5,"pd":2.5,"sub":5.0,"q":25,"bcs":1,"mt":"EXACT"},"20":{"bil":20,"name":"KAMUS KELUARGA DWIBAHASA","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":20,"bcs":1,"mt":"EXACT"},"21":{"bil":21,"name":"11/17-KAMUS KSSR","cat":"KAMUS","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":30,"bcs":1,"mt":"EXACT"},"22":{"bil":22,"name":"12/24 KAMUS MINI BAHASA INGGERIS-MELAYU","cat":"KAMUS","np":14.0,"pp":9.8,"pd":1.4,"sub":2.8,"q":25,"bcs":1,"mt":"EXACT"},"23":{"bil":23,"name":"10/22 KAMUS PERIBAHASA","cat":"KAMUS","np":18.5,"pp":13.0,"pd":1.85,"sub":3.65,"q":30,"bcs":1,"mt":"EXACT"},"24":{"bil":24,"name":"10/23 KAMUS BAHASA MELAYU","cat":"KAMUS","np":24.9,"pp":17.5,"pd":2.49,"sub":4.91,"q":30,"bcs":1,"mt":"EXACT"},"25":{"bil":25,"name":"12/17-KAMUS USRAH","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":30,"bcs":1,"mt":"EXACT"},"26":{"bil":26,"name":"STABILO 1879J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":29.99,"pp":21.0,"pd":2.999,"sub":5.99,"q":25,"bcs":1,"mt":"EXACT"},"27":{"bil":27,"name":"STABILO 1875J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":22.99,"pp":16.1,"pd":2.299,"sub":4.59,"q":25,"bcs":1,"mt":"EXACT"},"28":{"bil":28,"name":"STABILO 1877J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":15.99,"pp":11.2,"pd":1.599,"sub":3.19,"q":25,"bcs":1,"mt":"EXACT"},"29":{"bil":29,"name":"SWANS COLOR PENCIL 48'S F/L","cat":"ALAT TULIS","np":29.99,"pp":21.0,"pd":2.999,"sub":5.99,"q":25,"bcs":1,"mt":"EXACT"},"30":{"bil":30,"name":"SWANS COLOR PENCIL 36+2'S (GOLD & SILVER) F/L","cat":"ALAT TULIS","np":23.99,"pp":16.8,"pd":2.399,"sub":4.79,"q":25,"bcs":1,"mt":"EXACT"},"31":{"bil":31,"name":"SWANS COLOR PENCIL 24+2'S (GOLD & SILVER) F/L","cat":"ALAT TULIS","np":15.99,"pp":11.2,"pd":1.599,"sub":3.19,"q":25,"bcs":1,"mt":"EXACT"},"32":{"bil":32,"name":"SWAN COLOR PENCIL 12+1'S GOLD F/L","cat":"ALAT TULIS","np":7.99,"pp":5.6,"pd":0.799,"sub":1.59,"q":30,"bcs":1,"mt":"EXACT"},"33":{"bil":33,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 48P","cat":"ALAT TULIS","np":68.99,"pp":48.3,"pd":6.899,"sub":13.79,"q":25,"bcs":1,"mt":"EXACT"},"34":{"bil":34,"name":"COLOUR PENCIL LUNA AQUA 36P","cat":"ALAT TULIS","np":49.99,"pp":35.0,"pd":4.999,"sub":9.99,"q":25,"bcs":1,"mt":"EXACT"},"35":{"bil":35,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 24P","cat":"ALAT TULIS","np":31.9,"pp":22.4,"pd":3.19,"sub":6.31,"q":25,"bcs":1,"mt":"EXACT"},"36":{"bil":36,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 12P","cat":"ALAT TULIS","np":16.9,"pp":11.9,"pd":1.69,"sub":3.31,"q":30,"bcs":1,"mt":"EXACT"},"37":{"bil":37,"name":"COLOUR PENCIL TRI COLOUR 48 115906","cat":"ALAT TULIS","np":32.99,"pp":23.1,"pd":3.299,"sub":6.59,"q":25,"bcs":1,"mt":"EXACT"},"38":{"bil":38,"name":"COLOUR PENCIL TRI COLOUR 36 115905","cat":"ALAT TULIS","np":25.9,"pp":18.2,"pd":2.59,"sub":5.11,"q":25,"bcs":1,"mt":"EXACT"},"39":{"bil":39,"name":"COLOUR PENCIL TRI COLOUR 24L 115904","cat":"ALAT TULIS","np":17.9,"pp":12.6,"pd":1.79,"sub":3.51,"q":25,"bcs":1,"mt":"EXACT"},"40":{"bil":40,"name":"COLOUR PENCIL TRI COLOUR 12L 115903","cat":"ALAT TULIS","np":8.9,"pp":6.3,"pd":0.89,"sub":1.71,"q":30,"bcs":1,"mt":"EXACT"},"41":{"bil":41,"name":"BUNCHO-POSTER COLOUR 15CC 12PCS","cat":"ALAT TULIS","np":21.9,"pp":15.4,"pd":2.19,"sub":4.31,"q":25,"bcs":1,"mt":"EXACT"},"42":{"bil":42,"name":"BUNCHO-POSTER COLOUR 15CC 18PCS","cat":"ALAT TULIS","np":31.9,"pp":22.4,"pd":3.19,"sub":6.31,"q":25,"bcs":1,"mt":"EXACT"},"43":{"bil":43,"name":"2/19- STABILO EXAM GRADE 2B PENCIL 288/12","cat":"ALAT TULIS","np":9.9,"pp":7.0,"pd":0.99,"sub":1.91,"q":45,"bcs":1,"mt":"EXACT"},"44":{"bil":44,"name":"2B GRAPHITE PENCIL 12S PEARL WHITE BARREL","cat":"ALAT TULIS","np":8.2,"pp":5.8,"pd":0.82,"sub":1.58,"q":45,"bcs":1,"mt":"EXACT"},"45":{"bil":45,"name":"GP TRI-GRIP 2B VALUE PACK 12 FOC 2PCS","cat":"ALAT TULIS","np":11.5,"pp":8.1,"pd":1.15,"sub":2.25,"q":30,"bcs":1,"mt":"EXACT"},"46":{"bil":46,"name":"PENCIL NORIS 2B 100% PEFC","cat":"ALAT TULIS","np":12.9,"pp":9.1,"pd":1.29,"sub":2.51,"q":30,"bcs":1,"mt":"EXACT"},"47":{"bil":47,"name":"STABILO SWANS ARTY COL. PENCIL 12'S","cat":"ALAT TULIS","np":12.9,"pp":9.1,"pd":1.29,"sub":2.51,"q":30,"bcs":1,"mt":"EXACT"},"48":{"bil":48,"name":"GP TRI-GRIP 2B MET GOLD BLACKWOOD 6X","cat":"ALAT TULIS","np":6.5,"pp":4.6,"pd":0.65,"sub":1.25,"q":45,"bcs":1,"mt":"EXACT"},"49":{"bil":49,"name":"GP TRI-GRIP 2B MET BLUE BLACKWOOD 6X","cat":"ALAT TULIS","np":6.5,"pp":4.6,"pd":0.65,"sub":1.25,"q":45,"bcs":1,"mt":"EXACT"},"50":{"bil":50,"name":"FABER 48 W/COLOUR PENCIL","cat":"ALAT TULIS","np":55.9,"pp":41.2,"pd":5.59,"sub":9.11,"q":25,"bcs":1,"mt":"EXACT"},"51":{"bil":51,"name":"FABER 36 W/COLOUR PENCIL","cat":"ALAT TULIS","np":48.9,"pp":35.3,"pd":4.89,"sub":8.71,"q":25,"bcs":1,"mt":"EXACT"},"52":{"bil":52,"name":"BYRONIC-FABER 24 W/COLOUR PENCIL","cat":"ALAT TULIS","np":29.9,"pp":21.0,"pd":2.99,"sub":5.91,"q":25,"bcs":1,"mt":"EXACT"},"53":{"bil":53,"name":"FABER 12 W/COLOUR PENCIL","cat":"ALAT TULIS","np":16.9,"pp":11.9,"pd":1.69,"sub":3.31,"q":30,"bcs":1,"mt":"EXACT"},"54":{"bil":54,"name":"C.PENCIL CLASSIC 12L IN SLIMFLEXI CASE 115890","cat":"ALAT TULIS","np":14.9,"pp":10.5,"pd":1.49,"sub":2.91,"q":30,"bcs":1,"mt":"EXACT"},"55":{"bil":55,"name":"ASTAR-A620 SHARPENER(AG5)","cat":"ALAT TULIS","np":33.9,"pp":23.8,"pd":3.39,"sub":6.71,"q":25,"bcs":1,"mt":"EXACT"},"56":{"bil":56,"name":"AZ-YAMAHA RECODER WHITE YRS-23","cat":"ALAT MUZIK SEKOLAH","np":19.99,"pp":14.0,"pd":1.999,"sub":3.99,"q":25,"bcs":1,"mt":"EXACT"},"57":{"bil":57,"name":"STABILO 288BL6S1 SWAN MICRO PENCIL","cat":"ALAT TULIS","np":7.0,"pp":4.9,"pd":0.7,"sub":1.4,"q":45,"bcs":1,"mt":"EXACT"},"58":{"bil":58,"name":"KAMUSDEWAN EDISI-4","cat":"KAMUS","np":29.9,"pp":21.0,"pd":2.99,"sub":5.91,"q":20,"bcs":1,"mt":"EXACT"},"59":{"bil":59,"name":"KAMUS DEWAN EDISI KE4","cat":"KAMUS","np":60.0,"pp":42.0,"pd":6.0,"sub":12.0,"q":20,"bcs":1,"mt":"EXACT"},"60":{"bil":60,"name":"5/2022 KAMUS BM-BA/BA-BM (2022)","cat":"KAMUS","np":38.0,"pp":26.6,"pd":3.8,"sub":7.6,"q":20,"bcs":1,"mt":"EXACT"},"61":{"bil":61,"name":"12/24 KAMUS BERGAMBAR GB KSSR BM-JAWI-BA-BI ED10","cat":"KAMUS","np":21.99,"pp":15.4,"pd":2.199,"sub":4.39,"q":20,"bcs":1,"mt":"EXACT"},"62":{"bil":62,"name":"12/21 KAMUS GENERASI BAHARU '22","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":20,"bcs":1,"mt":"EXACT"},"63":{"bil":63,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL-BL","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.744,"sub":23.64,"q":30,"bcs":1,"mt":"EXACT"},"64":{"bil":64,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.744,"sub":23.64,"q":30,"bcs":1,"mt":"EXACT"},"65":{"bil":65,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL-PK","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.744,"sub":23.64,"q":30,"bcs":1,"mt":"EXACT"},"66":{"bil":66,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S19-S24)","cat":"PAKAIAN SEKOLAH","np":33.9,"pp":23.8,"pd":1.695,"sub":8.41,"q":40,"bcs":6,"mt":"MERGED_GROUP"},"67":{"bil":67,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S25-S27)","cat":"PAKAIAN SEKOLAH","np":35.9,"pp":25.2,"pd":1.795,"sub":8.91,"q":35,"bcs":3,"mt":"MERGED_GROUP"},"68":{"bil":68,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S28-S30)","cat":"PAKAIAN SEKOLAH","np":37.9,"pp":26.6,"pd":1.895,"sub":9.41,"q":35,"bcs":3,"mt":"MERGED_GROUP"},"69":{"bil":69,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S31-S33)","cat":"PAKAIAN SEKOLAH","np":40.9,"pp":28.7,"pd":2.045,"sub":10.16,"q":30,"bcs":3,"mt":"MERGED_GROUP"},"70":{"bil":70,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S34-S36)","cat":"PAKAIAN SEKOLAH","np":43.9,"pp":30.8,"pd":2.195,"sub":10.91,"q":20,"bcs":3,"mt":"MERGED_GROUP"},"71":{"bil":71,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S37-S39)","cat":"PAKAIAN SEKOLAH","np":46.9,"pp":32.9,"pd":2.345,"sub":11.66,"q":20,"bcs":3,"mt":"MERGED_GROUP"},"72":{"bil":72,"name":"BAJU SEKOLAH PRI BLUE LONG PANT U04 (S40-S41)","cat":"PAKAIAN SEKOLAH","np":48.9,"pp":34.3,"pd":2.445,"sub":12.16,"q":20,"bcs":2,"mt":"MERGED_GROUP"},"73":{"bil":73,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S24","cat":"PAKAIAN SEKOLAH","np":26.9,"pp":18.9,"pd":1.345,"sub":6.66,"q":20,"bcs":1,"mt":"EXACT"},"74":{"bil":74,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S26","cat":"PAKAIAN SEKOLAH","np":27.9,"pp":19.6,"pd":1.395,"sub":6.91,"q":15,"bcs":1,"mt":"EXACT"},"75":{"bil":75,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S28","cat":"PAKAIAN SEKOLAH","np":28.9,"pp":20.3,"pd":1.445,"sub":7.16,"q":15,"bcs":1,"mt":"EXACT"},"76":{"bil":76,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S30","cat":"PAKAIAN SEKOLAH","np":29.9,"pp":21.0,"pd":1.495,"sub":7.41,"q":15,"bcs":1,"mt":"EXACT"},"77":{"bil":77,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S32","cat":"PAKAIAN SEKOLAH","np":30.9,"pp":21.7,"pd":1.545,"sub":7.66,"q":15,"bcs":1,"mt":"EXACT"},"78":{"bil":78,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S34","cat":"PAKAIAN SEKOLAH","np":31.9,"pp":22.4,"pd":1.595,"sub":7.91,"q":20,"bcs":1,"mt":"EXACT"},"79":{"bil":79,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S36","cat":"PAKAIAN SEKOLAH","np":32.9,"pp":23.1,"pd":1.645,"sub":8.16,"q":15,"bcs":1,"mt":"EXACT"},"80":{"bil":80,"name":"BAJU SEKOLAH PRI KAIN KURUNG U515-S38","cat":"PAKAIAN SEKOLAH","np":33.9,"pp":23.8,"pd":1.695,"sub":8.41,"q":15,"bcs":1,"mt":"EXACT"},"81":{"bil":81,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S24","cat":"PAKAIAN SEKOLAH","np":25.9,"pp":18.2,"pd":1.295,"sub":6.41,"q":20,"bcs":1,"mt":"EXACT"},"82":{"bil":82,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S26","cat":"PAKAIAN SEKOLAH","np":26.9,"pp":18.9,"pd":1.345,"sub":6.66,"q":15,"bcs":1,"mt":"EXACT"},"83":{"bil":83,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S28","cat":"PAKAIAN SEKOLAH","np":27.9,"pp":19.6,"pd":1.395,"sub":6.91,"q":15,"bcs":1,"mt":"EXACT"},"84":{"bil":84,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S30","cat":"PAKAIAN SEKOLAH","np":28.9,"pp":20.3,"pd":1.445,"sub":7.16,"q":15,"bcs":1,"mt":"EXACT"},"85":{"bil":85,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S32","cat":"PAKAIAN SEKOLAH","np":29.9,"pp":21.0,"pd":1.495,"sub":7.41,"q":15,"bcs":1,"mt":"EXACT"},"86":{"bil":86,"name":"BAJU SEKOLAH PRI WHITE BAJU KURUNG U510-S34","cat":"PAKAIAN SEKOLAH","np":30.9,"pp":21.7,"pd":1.545,"sub":7.66,"q":20,"bcs":1,"mt":"EXACT"},"87":{"bil":87,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506 (S12-S13)","cat":"PAKAIAN SEKOLAH","np":24.9,"pp":17.5,"pd":1.245,"sub":6.16,"q":25,"bcs":2,"mt":"MERGED_GROUP"},"88":{"bil":88,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S14","cat":"PAKAIAN SEKOLAH","np":25.9,"pp":18.2,"pd":1.295,"sub":6.41,"q":20,"bcs":1,"mt":"EXACT"},"89":{"bil":89,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S15","cat":"PAKAIAN SEKOLAH","np":26.9,"pp":18.9,"pd":1.345,"sub":6.66,"q":20,"bcs":1,"mt":"EXACT"},"90":{"bil":90,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S16","cat":"PAKAIAN SEKOLAH","np":27.9,"pp":19.6,"pd":1.395,"sub":6.91,"q":20,"bcs":1,"mt":"EXACT"},"91":{"bil":91,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S17","cat":"PAKAIAN SEKOLAH","np":28.9,"pp":20.3,"pd":1.445,"sub":7.16,"q":20,"bcs":1,"mt":"EXACT"},"92":{"bil":92,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S18","cat":"PAKAIAN SEKOLAH","np":29.9,"pp":21.0,"pd":1.495,"sub":7.41,"q":20,"bcs":1,"mt":"EXACT"},"93":{"bil":93,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S19","cat":"PAKAIAN SEKOLAH","np":30.9,"pp":21.7,"pd":1.545,"sub":7.66,"q":20,"bcs":1,"mt":"EXACT"},"94":{"bil":94,"name":"BAJU SEKOLAH PRI WHITE S.SLEEVE SHIRT U506-S20","cat":"PAKAIAN SEKOLAH","np":31.9,"pp":22.4,"pd":1.595,"sub":7.91,"q":20,"bcs":1,"mt":"EXACT"},"95":{"bil":95,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S23-S29)","cat":"PAKAIAN SEKOLAH","np":45.9,"pp":32.2,"pd":2.295,"sub":11.41,"q":40,"bcs":7,"mt":"MERGED_GROUP"},"96":{"bil":96,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S30-S32)","cat":"PAKAIAN SEKOLAH","np":47.9,"pp":33.6,"pd":2.395,"sub":11.91,"q":25,"bcs":3,"mt":"MERGED_GROUP"},"97":{"bil":97,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S33-S36)","cat":"PAKAIAN SEKOLAH","np":49.9,"pp":35.5,"pd":2.495,"sub":11.91,"q":30,"bcs":4,"mt":"MERGED_GROUP"},"98":{"bil":98,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S37-S39)","cat":"PAKAIAN SEKOLAH","np":51.9,"pp":36.4,"pd":2.595,"sub":12.91,"q":20,"bcs":3,"mt":"MERGED_GROUP"},"99":{"bil":99,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S40-S42)","cat":"PAKAIAN SEKOLAH","np":56.9,"pp":39.9,"pd":2.845,"sub":14.16,"q":20,"bcs":3,"mt":"MERGED_GROUP"},"100":{"bil":100,"name":"BAJU SEKOLAH SEC GREEN LONG PANT U01 (S44-S50)","cat":"PAKAIAN SEKOLAH","np":58.9,"pp":41.3,"pd":2.945,"sub":14.66,"q":20,"bcs":7,"mt":"MERGED_GROUP"},"101":{"bil":101,"name":"BAJU SEKOLAH SEC KAIN KURUNG U514 (2XL-3XL)","cat":"PAKAIAN SEKOLAH","np":41.9,"pp":29.4,"pd":2.095,"sub":10.41,"q":20,"bcs":2,"mt":"MERGED_GROUP"},"102":{"bil":102,"name":"BAJU SEKOLAH SEC KAIN KURUNG U514 (S-XL)","cat":"PAKAIAN SEKOLAH","np":39.9,"pp":28.0,"pd":1.995,"sub":9.91,"q":45,"bcs":4,"mt":"MERGED_GROUP"},"103":{"bil":103,"name":"BAJU SEKOLAH SEC WHITE BAJU KURUNG U511 (2XL-4XL)","cat":"PAKAIAN SEKOLAH","np":39.9,"pp":28.0,"pd":1.995,"sub":9.91,"q":25,"bcs":3,"mt":"MERGED_GROUP"},"104":{"bil":104,"name":"BAJU SEKOLAH SEC WHITE BAJU KURUNG U511 (S-XL)","cat":"PAKAIAN SEKOLAH","np":36.9,"pp":25.9,"pd":1.845,"sub":9.16,"q":35,"bcs":4,"mt":"MERGED_GROUP"},"105":{"bil":105,"name":"BAJU SEKOLAH SEC WHITE S.SLEEVE SHIRT U507 (2XL-3XL)","cat":"PAKAIAN SEKOLAH","np":41.9,"pp":29.4,"pd":2.095,"sub":10.41,"q":25,"bcs":2,"mt":"MERGED_GROUP"},"106":{"bil":106,"name":"BAJU SEKOLAH SEC WHITE S.SLEEVE SHIRT U507 (SS-XL)","cat":"PAKAIAN SEKOLAH","np":39.9,"pp":28.1,"pd":1.995,"sub":9.81,"q":50,"bcs":5,"mt":"MERGED_GROUP"},"107":{"bil":107,"name":"BAJU SEKOLAH WHITE TUDUNG U538-L","cat":"PAKAIAN SEKOLAH","np":19.9,"pp":14.0,"pd":0.995,"sub":4.91,"q":25,"bcs":1,"mt":"EXACT"},"108":{"bil":108,"name":"BAJU SEKOLAH WHITE TUDUNG U538-M","cat":"PAKAIAN SEKOLAH","np":18.9,"pp":13.3,"pd":0.945,"sub":4.66,"q":25,"bcs":1,"mt":"EXACT"},"109":{"bil":109,"name":"BAJU SEKOLAH WHITE TUDUNG U538-S","cat":"PAKAIAN SEKOLAH","np":17.9,"pp":12.6,"pd":0.895,"sub":4.41,"q":25,"bcs":1,"mt":"EXACT"},"110":{"bil":110,"name":"BAJU SEKOLAH WHITE TUDUNG U538-XL","cat":"PAKAIAN SEKOLAH","np":20.9,"pp":14.7,"pd":1.045,"sub":5.16,"q":25,"bcs":1,"mt":"EXACT"},"111":{"bil":111,"name":"ABARO SCHOOL SHOES 2399-S (SIZE 28-33)","cat":"KASUT SEKOLAH","np":39.99,"pp":28.0,"pd":1.9995,"sub":9.99,"q":35,"bcs":6,"mt":"MERGED_GROUP"},"112":{"bil":112,"name":"ABARO SCHOOL SHOES 2399-M (SIZE 34-38)","cat":"KASUT SEKOLAH","np":40.99,"pp":28.7,"pd":2.0495,"sub":10.24,"q":35,"bcs":9,"mt":"MERGED_GROUP"},"113":{"bil":113,"name":"ABARO SCHOOL SHOES 2626D-S (SIZE 27-30)","cat":"KASUT SEKOLAH","np":35.99,"pp":25.2,"pd":1.7995,"sub":8.99,"q":35,"bcs":4,"mt":"MERGED_GROUP"},"114":{"bil":114,"name":"ABARO SCHOOL SHOES 2626D-M (SIZE 31,33-34)","cat":"KASUT SEKOLAH","np":36.99,"pp":25.9,"pd":1.8495,"sub":9.24,"q":35,"bcs":3,"mt":"MERGED_GROUP"},"115":{"bil":115,"name":"ABARO SCHOOL SHOES 2622D-S (SIZE 26-28,30)","cat":"KASUT SEKOLAH","np":35.99,"pp":25.2,"pd":1.7995,"sub":8.99,"q":35,"bcs":4,"mt":"MERGED_GROUP"},"116":{"bil":116,"name":"ABARO SCHOOL SHOES 7286MF (SIZE 33-43)","cat":"KASUT SEKOLAH","np":51.99,"pp":37.4,"pd":2.5995,"sub":11.99,"q":30,"bcs":11,"mt":"MERGED_GROUP"},"117":{"bil":117,"name":"ABARO SCHOOL SHOES 7295MF (SIZE 33-38)","cat":"KASUT SEKOLAH","np":51.99,"pp":37.4,"pd":2.5995,"sub":11.99,"q":30,"bcs":6,"mt":"MERGED_GROUP"},"118":{"bil":118,"name":"ABARO SCHOOL SHOES 2383N-S (SIZE 29-33)","cat":"KASUT SEKOLAH","np":39.99,"pp":28.0,"pd":1.9995,"sub":9.99,"q":30,"bcs":5,"mt":"MERGED_GROUP"},"119":{"bil":119,"name":"ABARO SCHOOL SHOES W2331N-S (SIZE 30-33)","cat":"KASUT SEKOLAH","np":55.99,"pp":40.2,"pd":2.7995,"sub":12.99,"q":30,"bcs":4,"mt":"MERGED_GROUP"},"120":{"bil":120,"name":"ABARO SCHOOL SHOES W2331N-M (SIZE 34-38)","cat":"KASUT SEKOLAH","np":57.99,"pp":42.1,"pd":2.8995,"sub":12.99,"q":30,"bcs":5,"mt":"MERGED_GROUP"},"121":{"bil":121,"name":"AZ-SCHOOL BAG 1818-1","cat":"BEG SEKOLAH","np":69.9,"pp":49.0,"pd":3.495,"sub":17.41,"q":20,"bcs":1,"mt":"EXACT"},"122":{"bil":122,"name":"AZ-SCHOOL BAG 1901","cat":"BEG SEKOLAH","np":39.9,"pp":28.1,"pd":1.995,"sub":9.81,"q":20,"bcs":2,"mt":"EXACT"}}},"CAWANGAN_NORMAL":{"label":"Cawangan Normal (Final Approved)","groupCount":65,"mergedGroupsCount":0,"totalBarcodes":65,"plannedQty":5110,"plannedSubsidy":21311.6,"bakedAt":"2026-12-18 11:38:24","cap":20000.0,"items":{"1":{"bil":1,"name":"8-262C FALMINGO WORK BOOK COVER","cat":"SAMPUL BUKU","np":4.9,"pp":3.5,"pd":0.49,"sub":0.91,"q":100,"bcs":1,"mt":"EXACT"},"2":{"bil":2,"name":"KINDAI-H300-PC A4 NOTE BOOK COVER","cat":"SAMPUL BUKU","np":11.9,"pp":8.4,"pd":1.19,"sub":2.31,"q":100,"bcs":1,"mt":"EXACT"},"3":{"bil":3,"name":"4026C FALMINGO ADHESIVE BK CVR 4.5MX26.5CM CLEAR","cat":"SAMPUL BUKU","np":7.9,"pp":5.6,"pd":0.79,"sub":1.51,"q":80,"bcs":1,"mt":"EXACT"},"4":{"bil":4,"name":"4026E FALMINGO ADHESIVE BK CVR 4.5MX26.5CM EMBOSS","cat":"SAMPUL BUKU","np":8.5,"pp":6.0,"pd":0.85,"sub":1.65,"q":80,"bcs":1,"mt":"EXACT"},"5":{"bil":5,"name":"5030C FLAMINGO ADHESIVE BK CVR 50CMX30CM CLEAR","cat":"SAMPUL BUKU","np":9.9,"pp":7.0,"pd":0.99,"sub":1.91,"q":80,"bcs":1,"mt":"EXACT"},"6":{"bil":6,"name":"5030E FLAMINGO ADHESIVE BK CVR 50CMX30CM EMBOSS","cat":"SAMPUL BUKU","np":11.5,"pp":8.1,"pd":1.15,"sub":2.25,"q":80,"bcs":1,"mt":"EXACT"},"7":{"bil":7,"name":"8-212C FALMINGO EXERCISE BOOK COVER","cat":"SAMPUL BUKU","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":100,"bcs":1,"mt":"EXACT"},"8":{"bil":8,"name":"8-258C FALMINGO EXERCISE BOOK COVER","cat":"SAMPUL BUKU","np":5.5,"pp":3.9,"pd":0.55,"sub":1.05,"q":100,"bcs":1,"mt":"EXACT"},"9":{"bil":9,"name":"KINDAI-H210-PC BOOK COVER","cat":"SAMPUL BUKU","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":80,"bcs":1,"mt":"EXACT"},"10":{"bil":10,"name":"KINDAI-H255PC ADORO TEXT BOOK COVER","cat":"SAMPUL BUKU","np":9.5,"pp":6.7,"pd":0.95,"sub":1.85,"q":100,"bcs":1,"mt":"EXACT"},"11":{"bil":11,"name":"KINDAI-H260-PC BOOK COVER","cat":"SAMPUL BUKU","np":9.5,"pp":6.7,"pd":0.95,"sub":1.85,"q":80,"bcs":1,"mt":"EXACT"},"12":{"bil":12,"name":"KDHP1350-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":4.9,"pp":3.5,"pd":0.49,"sub":0.91,"q":100,"bcs":1,"mt":"EXACT"},"13":{"bil":13,"name":"KDHP1350-E EMBOSS BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":5.5,"pp":3.9,"pd":0.55,"sub":1.05,"q":100,"bcs":1,"mt":"EXACT"},"14":{"bil":14,"name":"KDHP1850-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":6.9,"pp":4.9,"pd":0.69,"sub":1.31,"q":100,"bcs":1,"mt":"EXACT"},"15":{"bil":15,"name":"KDHP1850-E EMBOSS BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":7.5,"pp":5.3,"pd":0.75,"sub":1.45,"q":100,"bcs":1,"mt":"EXACT"},"16":{"bil":16,"name":"KDHP13100-C CLEAR BOOK WRAPPER 0.05MM","cat":"SAMPUL BUKU","np":8.8,"pp":6.2,"pd":0.88,"sub":1.72,"q":80,"bcs":1,"mt":"EXACT"},"17":{"bil":17,"name":"KINDAI-13100E EMBOSS BOOK WRAPPER(BROWN)","cat":"SAMPUL BUKU","np":4.66,"pp":3.3,"pd":0.47,"sub":0.89,"q":70,"bcs":1,"mt":"EXACT"},"18":{"bil":18,"name":"KAMUS DWIBAHASA OXFORD 6E","cat":"KAMUS","np":19.95,"pp":14.0,"pd":2.0,"sub":3.95,"q":70,"bcs":1,"mt":"EXACT"},"19":{"bil":19,"name":"10/23 KAMUS DWIBAHASA SASBADI","cat":"KAMUS","np":25.0,"pp":17.5,"pd":2.5,"sub":5.0,"q":70,"bcs":1,"mt":"EXACT"},"20":{"bil":20,"name":"KAMUS KELUARGA DWIBAHASA","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":50,"bcs":1,"mt":"EXACT"},"21":{"bil":21,"name":"11/17-KAMUS KSSR","cat":"KAMUS","np":5.9,"pp":4.2,"pd":0.59,"sub":1.11,"q":50,"bcs":1,"mt":"EXACT"},"22":{"bil":22,"name":"12/24 KAMUS MINI BAHASA INGGERIS-MELAYU","cat":"KAMUS","np":14.0,"pp":9.8,"pd":1.4,"sub":2.8,"q":50,"bcs":1,"mt":"EXACT"},"23":{"bil":23,"name":"10/22 KAMUS PERIBAHASA","cat":"KAMUS","np":18.5,"pp":13.0,"pd":1.85,"sub":3.65,"q":50,"bcs":1,"mt":"EXACT"},"24":{"bil":24,"name":"10/23 KAMUS BAHASA MELAYU","cat":"KAMUS","np":24.9,"pp":17.5,"pd":2.49,"sub":4.91,"q":50,"bcs":1,"mt":"EXACT"},"25":{"bil":25,"name":"12/17-KAMUS USRAH","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":50,"bcs":1,"mt":"EXACT"},"26":{"bil":26,"name":"STABILO 1879J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":29.99,"pp":21.1,"pd":3.0,"sub":5.89,"q":50,"bcs":1,"mt":"EXACT"},"27":{"bil":27,"name":"STABILO 1875J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":22.99,"pp":16.2,"pd":2.3,"sub":4.49,"q":70,"bcs":1,"mt":"EXACT"},"28":{"bil":28,"name":"STABILO 1877J SWAN JUMBO COLOUR PENCIL","cat":"ALAT TULIS","np":15.99,"pp":11.3,"pd":1.6,"sub":3.09,"q":90,"bcs":1,"mt":"EXACT"},"29":{"bil":29,"name":"SWANS COLOR PENCIL 48'S F/L","cat":"ALAT TULIS","np":29.99,"pp":21.1,"pd":3.0,"sub":5.89,"q":50,"bcs":1,"mt":"EXACT"},"30":{"bil":30,"name":"SWANS COLOR PENCIL 36+2'S (GOLD & SILVER) F/L","cat":"ALAT TULIS","np":23.99,"pp":16.8,"pd":2.4,"sub":4.79,"q":60,"bcs":1,"mt":"EXACT"},"31":{"bil":31,"name":"SWANS COLOR PENCIL 24+2'S (GOLD & SILVER) F/L","cat":"ALAT TULIS","np":15.99,"pp":11.2,"pd":1.6,"sub":3.19,"q":90,"bcs":1,"mt":"EXACT"},"32":{"bil":32,"name":"SWAN COLOR PENCIL 12+1'S GOLD F/L","cat":"ALAT TULIS","np":7.99,"pp":5.6,"pd":0.8,"sub":1.59,"q":100,"bcs":1,"mt":"EXACT"},"33":{"bil":33,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 48P","cat":"ALAT TULIS","np":68.99,"pp":48.4,"pd":6.9,"sub":13.69,"q":40,"bcs":1,"mt":"EXACT"},"34":{"bil":34,"name":"COLOUR PENCIL LUNA AQUA 36P","cat":"ALAT TULIS","np":49.99,"pp":35.0,"pd":5.0,"sub":9.99,"q":40,"bcs":1,"mt":"EXACT"},"35":{"bil":35,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 24P","cat":"ALAT TULIS","np":31.9,"pp":22.4,"pd":3.19,"sub":6.31,"q":90,"bcs":1,"mt":"EXACT"},"36":{"bil":36,"name":"STAEDLER COLOUR PENCIL LUNA AQUA 12P","cat":"ALAT TULIS","np":16.9,"pp":11.9,"pd":1.69,"sub":3.31,"q":100,"bcs":1,"mt":"EXACT"},"37":{"bil":37,"name":"COLOUR PENCIL TRI COLOUR 48 115906","cat":"ALAT TULIS","np":32.99,"pp":23.1,"pd":3.3,"sub":6.59,"q":50,"bcs":1,"mt":"EXACT"},"38":{"bil":38,"name":"COLOUR PENCIL TRI COLOUR 36 115905","cat":"ALAT TULIS","np":25.9,"pp":18.2,"pd":2.59,"sub":5.11,"q":60,"bcs":1,"mt":"EXACT"},"39":{"bil":39,"name":"COLOUR PENCIL TRI COLOUR 24L 115904","cat":"ALAT TULIS","np":17.9,"pp":12.6,"pd":1.79,"sub":3.51,"q":90,"bcs":1,"mt":"EXACT"},"40":{"bil":40,"name":"COLOUR PENCIL TRI COLOUR 12L 115903","cat":"ALAT TULIS","np":8.9,"pp":6.3,"pd":0.89,"sub":1.71,"q":100,"bcs":1,"mt":"EXACT"},"41":{"bil":41,"name":"BUNCHO-POSTER COLOUR 15CC 12PCS","cat":"ALAT TULIS","np":21.9,"pp":15.4,"pd":2.19,"sub":4.31,"q":50,"bcs":1,"mt":"EXACT"},"42":{"bil":42,"name":"BUNCHO-POSTER COLOUR 15CC 18PCS","cat":"ALAT TULIS","np":31.9,"pp":22.4,"pd":3.19,"sub":6.31,"q":50,"bcs":1,"mt":"EXACT"},"43":{"bil":43,"name":"2/19- STABILO EXAM GRADE 2B PENCIL 288/12","cat":"ALAT TULIS","np":9.9,"pp":7.0,"pd":0.99,"sub":1.91,"q":150,"bcs":1,"mt":"EXACT"},"44":{"bil":44,"name":"2B GRAPHITE PENCIL 12S PEARL WHITE BARREL","cat":"ALAT TULIS","np":8.2,"pp":5.8,"pd":0.82,"sub":1.58,"q":150,"bcs":1,"mt":"EXACT"},"45":{"bil":45,"name":"GP TRI-GRIP 2B VALUE PACK 12 FOC 2PCS","cat":"ALAT TULIS","np":11.5,"pp":8.1,"pd":1.15,"sub":2.25,"q":120,"bcs":1,"mt":"EXACT"},"46":{"bil":46,"name":"PENCIL NORIS 2B 100% PEFC","cat":"ALAT TULIS","np":12.9,"pp":9.1,"pd":1.29,"sub":2.51,"q":120,"bcs":1,"mt":"EXACT"},"47":{"bil":47,"name":"STABILO SWANS ARTY COL. PENCIL 12'S","cat":"ALAT TULIS","np":12.9,"pp":9.1,"pd":1.29,"sub":2.51,"q":100,"bcs":1,"mt":"EXACT"},"48":{"bil":48,"name":"GP TRI-GRIP 2B MET GOLD BLACKWOOD 6X","cat":"ALAT TULIS","np":6.5,"pp":4.6,"pd":0.65,"sub":1.25,"q":100,"bcs":1,"mt":"EXACT"},"49":{"bil":49,"name":"GP TRI-GRIP 2B MET BLUE BLACKWOOD 6X","cat":"ALAT TULIS","np":6.5,"pp":4.6,"pd":0.65,"sub":1.25,"q":100,"bcs":1,"mt":"EXACT"},"50":{"bil":50,"name":"FABER 48 W/COLOUR PENCIL","cat":"ALAT TULIS","np":55.9,"pp":39.2,"pd":5.59,"sub":11.11,"q":40,"bcs":1,"mt":"EXACT"},"51":{"bil":51,"name":"FABER 36 W/COLOUR PENCIL","cat":"ALAT TULIS","np":48.9,"pp":34.3,"pd":4.89,"sub":9.71,"q":40,"bcs":1,"mt":"EXACT"},"52":{"bil":52,"name":"BYRONIC-FABER 24 W/COLOUR PENCIL","cat":"ALAT TULIS","np":29.9,"pp":21.0,"pd":2.99,"sub":5.91,"q":90,"bcs":1,"mt":"EXACT"},"53":{"bil":53,"name":"FABER 12 W/COLOUR PENCIL","cat":"ALAT TULIS","np":16.9,"pp":11.9,"pd":1.69,"sub":3.31,"q":100,"bcs":1,"mt":"EXACT"},"54":{"bil":54,"name":"C.PENCIL CLASSIC 12L IN SLIMFLEXI CASE 115890","cat":"ALAT TULIS","np":14.9,"pp":10.5,"pd":1.49,"sub":2.91,"q":100,"bcs":1,"mt":"EXACT"},"55":{"bil":55,"name":"ASTAR-A620 SHARPENER(AG5)","cat":"ALAT TULIS","np":33.9,"pp":23.8,"pd":3.39,"sub":6.71,"q":40,"bcs":1,"mt":"EXACT"},"56":{"bil":56,"name":"AZ-YAMAHA RECODER WHITE YRS-23","cat":"ALAT MUZIK SEKOLAH","np":19.99,"pp":14.0,"pd":2.0,"sub":3.99,"q":70,"bcs":1,"mt":"EXACT"},"57":{"bil":57,"name":"STABILO 288BL6S1 SWAN MICRO PENCIL","cat":"ALAT TULIS","np":7.0,"pp":4.9,"pd":0.7,"sub":1.4,"q":150,"bcs":1,"mt":"EXACT"},"58":{"bil":58,"name":"KAMUSDEWAN EDISI-4","cat":"KAMUS","np":29.9,"pp":21.0,"pd":2.99,"sub":5.91,"q":40,"bcs":1,"mt":"EXACT"},"59":{"bil":59,"name":"KAMUS DEWAN EDISI KE4","cat":"KAMUS","np":60.0,"pp":42.0,"pd":6.0,"sub":12.0,"q":40,"bcs":1,"mt":"EXACT"},"60":{"bil":60,"name":"5/2022 KAMUS BM-BA/BA-BM (2022)","cat":"KAMUS","np":38.0,"pp":26.6,"pd":3.8,"sub":7.6,"q":40,"bcs":1,"mt":"EXACT"},"61":{"bil":61,"name":"12/24 KAMUS BERGAMBAR GB KSSR BM-JAWI-BA-BI ED10","cat":"KAMUS","np":21.99,"pp":15.4,"pd":2.2,"sub":4.39,"q":50,"bcs":1,"mt":"EXACT"},"62":{"bil":62,"name":"12/21 KAMUS GENERASI BAHARU '22","cat":"KAMUS","np":15.9,"pp":11.2,"pd":1.59,"sub":3.11,"q":50,"bcs":1,"mt":"EXACT"},"63":{"bil":63,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL-BL","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":90,"bcs":1,"mt":"EXACT"},"64":{"bil":64,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":90,"bcs":1,"mt":"EXACT"},"65":{"bil":65,"name":"CASIO FX-570EX CASIO SCIENTIFIC CAL-PK","cat":"KALKULATOR SAINTIFIK","np":94.88,"pp":66.5,"pd":4.74,"sub":23.64,"q":90,"bcs":1,"mt":"EXACT"}}}};
 
     const app = initializeApp(FIREBASE_CONFIG);
     const db = getFirestore(app);
@@ -995,6 +997,7 @@
             name: catItem.name,
             cat: catItem.cat,
             np: catItem.np,
+            pd: Number(catItem.pd) || 0,
             pp: catItem.pp,
             sub: catItem.sub,
             sold,
@@ -1023,6 +1026,7 @@
             name: `Item BIL #${bil}`,
             cat: storeType,
             np: 0,
+            pd: 0,
             pp: 0,
             sub: 0,
             sold,
@@ -1415,6 +1419,471 @@
       }
     }
 
+    // Zero-Dependency Genuine OOXML (.xlsx) Builder for Official 12-Column KPDN Claim Forms
+    const CRC32_TABLE = (() => {
+      const tbl = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        tbl[i] = c >>> 0;
+      }
+      return tbl;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipStore(entries) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const dataBytes = typeof entry.data === "string" ? enc.encode(entry.data) : entry.data;
+        const crc = crc32(dataBytes);
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034B50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+        lv.setUint16(8, 0, true);      // STORE (no compression)
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5421, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+        localParts.push(lh, dataBytes);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014B50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5421, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralParts.push(ch);
+
+        offset += lh.length + dataBytes.length;
+      }
+
+      const cdSize = centralParts.reduce((a, b) => a + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054B50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalLen = offset + cdSize + eocd.length;
+      const out = new Uint8Array(totalLen);
+      let pos = 0;
+      for (const p of localParts) { out.set(p, pos); pos += p.length; }
+      for (const p of centralParts) { out.set(p, pos); pos += p.length; }
+      out.set(eocd, pos);
+      return out;
+    }
+
+    function xmlEsc(s) {
+      return String(s ?? "")
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function colLetter(n) {
+      let s = "";
+      let k = n;
+      while (k > 0) {
+        const rem = (k - 1) % 26;
+        s = String.fromCharCode(65 + rem) + s;
+        k = Math.floor((k - 1) / 26);
+      }
+      return s;
+    }
+
+    function sanitizeSheetName(raw, usedSet) {
+      let base = String(raw || "Sheet").replace(/[:\\/?*\[\]]/g, " ").trim().slice(0, 31) || "Sheet";
+      let name = base;
+      let n = 2;
+      while (usedSet.has(name.toLowerCase())) {
+        const suf = `_${n++}`;
+        name = base.slice(0, 31 - suf.length) + suf;
+      }
+      usedSet.add(name.toLowerCase());
+      return name;
+    }
+
+    function renderSheetXml(spec) {
+      const colsXml = spec.colWidths
+        ? `<cols>${spec.colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols>`
+        : "";
+
+      const rowsXml = spec.rows.map((row) => {
+        const ht = row.height ? ` ht="${row.height}" customHeight="1"` : "";
+        const cells = row.cells.map((cell) => {
+          const ref = `${colLetter(cell.c)}${row.r}`;
+          const st = cell.s !== undefined ? ` s="${cell.s}"` : "";
+          if (cell.f !== undefined) {
+            const vXml = cell.v !== undefined ? `<v>${Number(cell.v)}</v>` : "";
+            return `<c r="${ref}"${st}><f>${xmlEsc(cell.f)}</f>${vXml}</c>`;
+          }
+          if (cell.t === "n") {
+            return `<c r="${ref}"${st}><v>${Number(cell.v) || 0}</v></c>`;
+          }
+          if (cell.t === "empty") {
+            return `<c r="${ref}"${st}/>`;
+          }
+          return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xmlEsc(cell.v)}</t></is></c>`;
+        }).join("");
+        return `<row r="${row.r}"${ht}>${cells}</row>`;
+      }).join("");
+
+      const mergesXml = spec.merges && spec.merges.length
+        ? `<mergeCells count="${spec.merges.length}">${spec.merges.map(m => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>`
+        : "";
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        colsXml +
+        `<sheetData>${rowsXml}</sheetData>` +
+        mergesXml +
+        `</worksheet>`;
+    }
+
+    function buildMultiSheetXlsxBytes(sheets) {
+      const usedNames = new Set();
+      const namedSheets = sheets.map((sh, i) => ({
+        id: i + 1,
+        name: sanitizeSheetName(sh.name, usedNames),
+        xml: renderSheetXml(sh),
+      }));
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="3">
+    <numFmt numFmtId="164" formatCode="#,##0.00"/>
+    <numFmt numFmtId="165" formatCode="0.0%"/>
+    <numFmt numFmtId="166" formatCode="#,##0.##"/>
+  </numFmts>
+  <fonts count="6">
+    <font><sz val="10"/><name val="Calibri"/></font>
+    <font><b/><sz val="13"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF1E293B"/><name val="Calibri"/></font>
+    <font><i/><sz val="9"/><color rgb="FF475569"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF1E3A8A"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="5">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1E3A8A"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDBEAFE"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEFF6FF"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FF94A3B8"/></left>
+      <right style="thin"><color rgb="FF94A3B8"/></right>
+      <top style="thin"><color rgb="FF94A3B8"/></top>
+      <bottom style="thin"><color rgb="FF94A3B8"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="15">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+    <xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+    <xf numFmtId="0" fontId="4" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right"/></xf>
+    <xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right"/></xf>
+    <xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="2" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="2" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="166" fontId="2" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+  </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${namedSheets.map(s => `<Override PartName="/xl/worksheets/sheet${s.id}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("\n  ")}
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${namedSheets.map(s => `<sheet name="${xmlEsc(s.name)}" sheetId="${s.id}" r:id="rId${s.id}"/>`).join("\n    ")}
+  </sheets>
+</workbook>`;
+
+      const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${namedSheets.map(s => `<Relationship Id="rId${s.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${s.id}.xml"/>`).join("\n  ")}
+  <Relationship Id="rId${namedSheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const entries = [
+        { name: "[Content_Types].xml", data: contentTypesXml },
+        { name: "_rels/.rels", data: rootRelsXml },
+        { name: "xl/workbook.xml", data: wbXml },
+        { name: "xl/_rels/workbook.xml.rels", data: wbRelsXml },
+        { name: "xl/styles.xml", data: stylesXml },
+        ...namedSheets.map(s => ({ name: `xl/worksheets/sheet${s.id}.xml`, data: s.xml })),
+      ];
+      return buildZipStore(entries);
+    }
+
+    function buildBranchKpdnSheetSpec(branch, sheetName) {
+      const exportedAt = new Date().toLocaleString("en-MY", { hour12: false });
+      const rows = [
+        { r: 1, height: 24, cells: [{ c: 1, v: "LAPORAN JUALAN & TUNTUTAN SUBSIDI PROGRAM JUALAN RAHMAH (PJR) MADANI BACK TO SCHOOL TAHUN 2026/2027", s: 1 }] },
+        { r: 3, cells: [{ c: 1, v: `NAMA SYARIKAT / CAWANGAN:  ${branch.branchName} (${branch.branchId})`, s: 2 }] },
+        { r: 5, cells: [{ c: 1, v: `TARIKH PROGRAM & MASA:  ${branch.effectiveFrom || "-"} hingga ${branch.effectiveTo || "-"}   |   MOD: ${branch.mode}   |   SEGERAK TERAKHIR: ${branch.lastSyncLocal || branch.lastSyncUtc}`, s: 2 }] },
+        { r: 7, cells: [
+          { c: 1, v: `LOKASI PROGRAM:  ${branch.presetLabel}`, s: 2 },
+          { c: 5, v: "PARLIMEN:", s: 2 },
+          { c: 9, v: "DUN:", s: 2 },
+        ] },
+        { r: 8, cells: [{ c: 1, v: `Nota: Harga Premis [A], Diskaun Premis [B] & Subsidi KPDN [D] dikunci mengikut senarai kelulusan KPDN. Dijana dari HQ Dashboard (${exportedAt}).`, s: 3 }] },
+        {
+          r: 9, height: 42,
+          cells: [
+            "BIL",
+            "ITEM JUALAN / SKU",
+            "KLASIFIKASI ITEM",
+            "HARGA PREMIS\nSEUNIT\n[A]",
+            "DISKAUN TAMBAHAN\nDARI PREMIS\n[B]",
+            "% DISKAUN\nC = [B / A]",
+            "SUBSIDI\nJUALAN RAHMAH\nDARI KPDN [D]",
+            "% SUBSIDI KPDN\nJUALAN RAHMAH\nE = [D / A]",
+            "JUMLAH % DISKAUN\nJUALAN\nF = C + E",
+            "HARGA JUALAN\nRAHMAH\n[G = A - B - D]",
+            "KUANTITI\nTERJUAL\n[H]",
+            "JUMLAH DISKAUN\n(RM)\n[I = D x H]",
+          ].map((h, i) => ({ c: i + 1, v: h, s: 4 })),
+        },
+        {
+          r: 10, height: 18,
+          cells: [
+            { c: 1, t: "empty", s: 4 },
+            { c: 2, t: "empty", s: 4 },
+            { c: 3, t: "empty", s: 4 },
+            { c: 4, v: "RM", s: 5 },
+            { c: 5, v: "RM", s: 5 },
+            { c: 6, v: "%", s: 5 },
+            { c: 7, v: "RM", s: 5 },
+            { c: 8, v: "%", s: 5 },
+            { c: 9, v: "%", s: 5 },
+            { c: 10, v: "RM", s: 5 },
+            { c: 11, t: "empty", s: 4 },
+            { c: 12, t: "empty", s: 4 },
+          ],
+        },
+      ];
+
+      const startRow = 11;
+      let sumFPct = 0;
+      let sumQty = 0;
+      let sumSubRm = 0;
+
+      branch.rows.forEach((item, idx) => {
+        const r = startRow + idx;
+        const a = Number(item.np) || 0;
+        const b = Number(item.pd) || 0;
+        const d = Number(item.sub) || 0;
+        const cPct = a > 0 ? b / a : 0;
+        const ePct = a > 0 ? d / a : 0;
+        const fPct = cPct + ePct;
+        const gVal = a - b - d;
+        const hQty = Number(item.sold) || 0;
+        const iRm = d * hQty;
+
+        sumFPct += fPct;
+        sumQty += hQty;
+        sumSubRm += iRm;
+
+        rows.push({
+          r,
+          cells: [
+            { c: 1, t: "n", v: item.bil, s: 7 },
+            { c: 2, v: item.name, s: 6 },
+            { c: 3, v: item.cat, s: 6 },
+            { c: 4, t: "n", v: a, s: 8 },
+            { c: 5, t: "n", v: b, s: 8 },
+            { c: 6, f: `IF(D${r}>0,E${r}/D${r},0)`, v: Number(cPct.toFixed(6)), s: 9 },
+            { c: 7, t: "n", v: d, s: 8 },
+            { c: 8, f: `IF(D${r}>0,G${r}/D${r},0)`, v: Number(ePct.toFixed(6)), s: 9 },
+            { c: 9, f: `F${r}+H${r}`, v: Number(fPct.toFixed(6)), s: 9 },
+            { c: 10, f: `D${r}-E${r}-G${r}`, v: Number(gVal.toFixed(4)), s: 8 },
+            { c: 11, t: "n", v: hQty, s: 10 },
+            { c: 12, f: `G${r}*K${r}`, v: Number(iRm.toFixed(2)), s: 8 },
+          ],
+        });
+      });
+
+      const lastRow = startRow + branch.rows.length - 1;
+      const totR = branch.rows.length ? lastRow + 1 : startRow;
+      const avgFPct = branch.rows.length ? sumFPct / branch.rows.length : 0;
+
+      const totCells = [];
+      for (let ci = 1; ci <= 6; ci++) totCells.push({ c: ci, t: "empty", s: 11 });
+      totCells.push({ c: 7, v: "PERATUSAN DISKAUN", s: 11 });
+      totCells.push({ c: 8, t: "empty", s: 11 });
+      totCells.push(
+        branch.rows.length
+          ? { c: 9, f: `AVERAGE(I${startRow}:I${lastRow})`, v: Number(avgFPct.toFixed(6)), s: 13 }
+          : { c: 9, t: "n", v: 0, s: 13 }
+      );
+      totCells.push({ c: 10, v: "JUMLAH SUBSIDI (RM)", s: 11 });
+      totCells.push(
+        branch.rows.length
+          ? { c: 11, f: `SUM(K${startRow}:K${lastRow})`, v: Number(sumQty.toFixed(2)), s: 14 }
+          : { c: 11, t: "n", v: 0, s: 14 }
+      );
+      totCells.push(
+        branch.rows.length
+          ? { c: 12, f: `SUM(L${startRow}:L${lastRow})`, v: Number(sumSubRm.toFixed(2)), s: 12 }
+          : { c: 12, t: "n", v: 0, s: 12 }
+      );
+      rows.push({ r: totR, height: 22, cells: totCells });
+
+      return {
+        name: sheetName || `KPDN_${branch.branchId}`,
+        colWidths: [6, 44, 18, 13, 14, 12, 15, 13, 14, 15, 12, 17],
+        merges: [
+          "A1:L1", "A3:L3", "A5:L5", "A7:D7", "E7:H7", "I7:L7", "A8:L8",
+          "A9:A10", "B9:B10", "C9:C10", "K9:K10", "L9:L10",
+          `G${totR}:H${totR}`,
+        ],
+        rows,
+      };
+    }
+
+    function buildHqOverviewSheetSpec(branches) {
+      const exportedAt = new Date().toLocaleString("en-MY", { hour12: false });
+      const rows = [
+        { r: 1, height: 24, cells: [{ c: 1, v: "JUALAN RAHMAH 2027 — HQ MULTI-BRANCH KPDN SUBSIDY SUMMARY", s: 1 }] },
+        { r: 2, cells: [{ c: 1, v: `Exported: ${exportedAt} | Branches Included: ${branches.length} | All Subsidy Figures Strictly Locked to KPDN Approved Prices`, s: 3 }] },
+        {
+          r: 4, height: 28,
+          cells: [
+            "Branch ID", "Branch Name", "Store Type", "PH Code", "Mode", "Status",
+            "Last Sync", "Sold Qty", "Quota Qty", "KPDN Promo Sales (RM)",
+            "KPDN Claimed (RM)", "% of RM 20k Cap", "Auto-Stopped Items"
+          ].map((h, i) => ({ c: i + 1, v: h, s: 4 })),
+        },
+      ];
+      let sumSold = 0, sumQuota = 0, sumPromo = 0, sumClaimed = 0, sumStopped = 0;
+      const startR = 5;
+      branches.forEach((b, idx) => {
+        const r = startR + idx;
+        sumSold += b.totalSold;
+        sumQuota += b.totalQuota;
+        sumPromo += b.promoSalesRm;
+        sumClaimed += b.subsidyRm;
+        sumStopped += b.autoStoppedGroups;
+        rows.push({
+          r,
+          cells: [
+            { c: 1, v: b.branchId, s: 7 },
+            { c: 2, v: b.branchName, s: 6 },
+            { c: 3, v: b.storeType, s: 7 },
+            { c: 4, v: b.phCode, s: 7 },
+            { c: 5, v: b.mode, s: 7 },
+            { c: 6, v: b.campaignStatus, s: 7 },
+            { c: 7, v: b.lastSyncLocal || b.lastSyncUtc, s: 6 },
+            { c: 8, t: "n", v: Number(b.totalSold.toFixed(2)), s: 10 },
+            { c: 9, t: "n", v: b.totalQuota, s: 10 },
+            { c: 10, t: "n", v: Number(b.promoSalesRm.toFixed(2)), s: 8 },
+            { c: 11, t: "n", v: Number(b.subsidyRm.toFixed(2)), s: 8 },
+            { c: 12, f: `IF(${b.capRm}>0,K${r}/${b.capRm},0)`, v: Number((b.subsidyPct / 100).toFixed(6)), s: 9 },
+            { c: 13, t: "n", v: b.autoStoppedGroups, s: 10 },
+          ],
+        });
+      });
+      const lastR = startR + branches.length - 1;
+      const totR = branches.length ? lastR + 1 : startR;
+      const totCells = [
+        { c: 1, t: "empty", s: 11 },
+        { c: 2, v: "GROUP TOTAL", s: 11 },
+        { c: 3, t: "empty", s: 11 },
+        { c: 4, t: "empty", s: 11 },
+        { c: 5, t: "empty", s: 11 },
+        { c: 6, t: "empty", s: 11 },
+        { c: 7, t: "empty", s: 11 },
+        branches.length ? { c: 8, f: `SUM(H${startR}:H${lastR})`, v: Number(sumSold.toFixed(2)), s: 14 } : { c: 8, t: "n", v: 0, s: 14 },
+        branches.length ? { c: 9, f: `SUM(I${startR}:I${lastR})`, v: sumQuota, s: 14 } : { c: 9, t: "n", v: 0, s: 14 },
+        branches.length ? { c: 10, f: `SUM(J${startR}:J${lastR})`, v: Number(sumPromo.toFixed(2)), s: 12 } : { c: 10, t: "n", v: 0, s: 12 },
+        branches.length ? { c: 11, f: `SUM(K${startR}:K${lastR})`, v: Number(sumClaimed.toFixed(2)), s: 12 } : { c: 11, t: "n", v: 0, s: 12 },
+        { c: 12, t: "empty", s: 11 },
+        branches.length ? { c: 13, f: `SUM(M${startR}:M${lastR})`, v: sumStopped, s: 14 } : { c: 13, t: "n", v: 0, s: 14 },
+      ];
+      rows.push({ r: totR, height: 22, cells: totCells });
+      return {
+        name: "HQ Summary",
+        colWidths: [15, 28, 18, 14, 10, 18, 20, 12, 12, 20, 18, 15, 16],
+        merges: ["A1:M1", "A2:M2"],
+        rows,
+      };
+    }
+
+    function downloadBinary(filename, bytes, mime) {
+      const blob = new Blob([bytes], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
     // CSV Export Helpers (Admin Only, UTF-8 BOM for clean Excel opening)
     function downloadCsv(filename, headers, rows) {
       const esc = (v) => {
@@ -1433,6 +1902,36 @@
       a.remove();
       URL.revokeObjectURL(url);
     }
+
+    document.getElementById("btn-export-hq-xlsx").addEventListener("click", () => {
+      if (!isAdmin || computedBranches.length === 0) return;
+      const liveOnly = computedBranches.filter(b => b.mode === "LIVE");
+      const target = liveOnly.length > 0 ? liveOnly : computedBranches;
+      const sheets = [
+        buildHqOverviewSheetSpec(target),
+        ...target.map(b => buildBranchKpdnSheetSpec(b, b.branchId)),
+      ];
+      const xlsxBytes = buildMultiSheetXlsxBytes(sheets);
+      const ts = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+      downloadBinary(
+        `Jualan_Rahmah_2027_HQ_All_Branches_KPDN_${ts}.xlsx`,
+        xlsxBytes,
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      );
+    });
+
+    document.getElementById("btn-export-branch-xlsx").addEventListener("click", () => {
+      if (!isAdmin || !selectedBranch) return;
+      const xlsxBytes = buildMultiSheetXlsxBytes([
+        buildBranchKpdnSheetSpec(selectedBranch, "KPDN Claim (Official)"),
+      ]);
+      const ts = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+      downloadBinary(
+        `KPDN_Official_Claim_${selectedBranch.branchId}_${ts}.xlsx`,
+        xlsxBytes,
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      );
+    });
 
     document.getElementById("btn-export-hq").addEventListener("click", () => {
       if (!isAdmin) return;
